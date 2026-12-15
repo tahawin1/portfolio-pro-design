@@ -66,7 +66,7 @@ export function IntroSketch() {
       </g>
 
       {/* left window: screen with code */}
-      <rect pathLength={1} x="62" y="236" width="270" height="210" rx="44" style={d(1.0)} />
+      <rect className="win" pathLength={1} x="62" y="236" width="270" height="210" rx="44" style={d(1.0)} />
       <rect pathLength={1} x="100" y="268" width="194" height="118" rx="10" style={d(1.5)} />
       <path pathLength={1} d="M174 386v26M138 414h120" style={d(2.0)} />
       <path pathLength={1} d="M132 300l-16 18 16 18" style={d(2.3)} />
@@ -75,7 +75,7 @@ export function IntroSketch() {
       <path pathLength={1} d="M146 362h50M206 362h36" strokeWidth="1.2" style={d(2.7)} />
 
       {/* right window: vector curve */}
-      <rect pathLength={1} x="390" y="236" width="260" height="210" rx="44" style={d(1.2)} />
+      <rect className="win" pathLength={1} x="390" y="236" width="260" height="210" rx="44" style={d(1.2)} />
       <path pathLength={1} d="M428 396C458 300 500 270 520 330S588 400 618 290" strokeWidth="2" style={d(2.0)} />
       <path pathLength={1} d="M428 396L458 330M618 290l-22 -34" strokeWidth="1" opacity="0.6" style={d(2.6)} />
       <rect pathLength={1} x="422" y="390" width="12" height="12" style={d(2.7)} />

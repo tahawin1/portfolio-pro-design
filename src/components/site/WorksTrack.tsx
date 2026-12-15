@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
+import { Tilt } from "@/components/site/Tilt";
 import type { Project } from "@/lib/site-data";
 
 /**
@@ -62,16 +63,17 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
               key={p.slug}
               to="/portfolio/$slug"
               params={{ slug: p.slug }}
+              data-cursor="Voir"
               className="group relative block w-[78vw] shrink-0 sm:w-[44vw] lg:w-[32vw]"
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-border">
+              <Tilt className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-border">
                 <img
                   src={p.cover}
                   alt={`Projet ${p.name}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
                 />
-              </div>
+              </Tilt>
               <div className="mt-5 flex items-baseline justify-between gap-4">
                 <h3 className="text-xl sm:text-2xl">{p.name}</h3>
                 <span className="tracked text-[10px] whitespace-nowrap opacity-75">{p.category}</span>
