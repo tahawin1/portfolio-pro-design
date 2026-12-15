@@ -8,8 +8,8 @@ export function Footer() {
     <footer className="border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" className="font-display text-lg font-extrabold tracking-tight">
-            H<span className="text-gradient-ember">design</span>
+          <Link to="/" className="font-display text-lg tracking-[0.3em] uppercase">
+            Hdesign
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
             {BRAND.owner}, {BRAND.tagline.toLowerCase()} à {BRAND.city}. Identité visuelle, print et
@@ -18,7 +18,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold">Navigation</h3>
+          <h3 className="tracked text-xs">Navigation</h3>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
@@ -31,7 +31,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold">Services</h3>
+          <h3 className="tracked text-xs">Services</h3>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             {SERVICES.map((s) => (
               <li key={s.slug}>
@@ -44,7 +44,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold">Contact</h3>
+          <h3 className="tracked text-xs">Contact</h3>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0" /> {BRAND.phoneDesign}

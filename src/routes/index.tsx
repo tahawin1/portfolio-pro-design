@@ -1,12 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { MessageCircle, Phone } from "lucide-react";
 
+import { IntroSketch } from "@/components/site/IntroSketch";
 import { PageShell } from "@/components/site/PageShell";
-import { BRAND, PROCESS_STEPS, PROJECTS, REFERENCES, SERVICES, STATS, VALUES } from "@/lib/site-data";
+import { Reveal } from "@/components/site/Reveal";
+import { WorksTrack } from "@/components/site/WorksTrack";
+import { BRAND, PROCESS_STEPS, PROJECTS, SERVICES, STATS } from "@/lib/site-data";
 
 const TITLE = "Infographiste & Développeur Freelance à Casablanca | Hdesign";
 const DESCRIPTION =
   "Mohamed Nassik, infographiste, webdesigner et développeur freelance à Casablanca depuis 10 ans : identité visuelle, print, sites web sur mesure.";
+const BAND_IMAGE = "https://hdesign.ma/style/images/art/freelance_maroc.jpg";
 const HERO_IMAGE = "https://hdesign.ma/style/images/art/freelance_maroc.jpg";
 
 export const Route = createFileRoute("/")({
@@ -25,228 +30,205 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const featuredProjects = PROJECTS.slice(0, 3);
+const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
+
+/** Full-bleed photo whose image drifts slower than the page; fades into the page colour. */
+function ParallaxBand({ src, alt, children }: { src: string; alt: string; children: React.ReactNode }) {
+  const wrap = useRef<HTMLDivElement | null>(null);
+  const img = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const w = wrap.current;
+      const i = img.current;
+      if (!w || !i) return;
+      const r = w.getBoundingClientRect();
+      const t = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      i.style.transform = `translate3d(0,${t * -12}%,0) scale(1.2)`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div ref={wrap} className="relative h-[85vh] min-h-[480px] overflow-hidden">
+      <img ref={img} src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[30%_88%] will-change-transform" />
+      <div aria-hidden className="absolute inset-0 bg-[oklch(0.5_0.085_50)] mix-blend-multiply opacity-70" />
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(to bottom, var(--background) 0%, transparent 22%, transparent 55%, var(--background) 100%)",
+        }}
+      />
+      <div className="absolute inset-x-0 bottom-0 px-6 pb-14 sm:px-12">{children}</div>
+    </div>
+  );
+}
+
 
 function Index() {
+  const [introKey, setIntroKey] = useState(0);
+
   return (
-    <PageShell>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div>
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              {BRAND.city} · {BRAND.country} · Freelance
-            </p>
-            <h1 className="text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">
-              Infographiste, webdesigner &{" "}
-              <span className="text-gradient-ember">développeur freelance</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-              {BRAND.owner}, 10 ans au service des marques marocaines. Identité visuelle, print et
-              sites web : un seul interlocuteur, de la conception à la mise en ligne.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="btn-gradient rounded-full px-6 py-3 text-sm font-semibold shadow-[var(--shadow-ember)] transition-transform hover:-translate-y-0.5"
-              >
-                Demander un devis gratuit
-              </Link>
-              <Link
-                to="/portfolio"
-                className="rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
-              >
-                Voir le portfolio
-              </Link>
-            </div>
-            <dl className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
-              {STATS.map((s) => (
-                <div key={s.label}>
-                  <dt className="font-display text-3xl font-bold text-gradient-ember">{s.value}</dt>
-                  <dd className="mt-1 text-xs text-muted-foreground">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="relative">
-            <div
-              aria-hidden
-              className="absolute -inset-6 -z-10 rounded-full opacity-20 blur-3xl"
-              style={{ background: "var(--gradient-ember)" }}
-            />
-            <img
-              src={HERO_IMAGE}
-              alt="Print, gadgets et packaging réalisés par un infographiste freelance à Casablanca"
-              className="surface-card w-full rounded-lg object-cover"
-              loading="eager"
-            />
-            <div className="surface-card absolute -bottom-6 -left-6 hidden max-w-[220px] rounded-lg p-4 sm:block">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <Sparkles className="h-4 w-4 text-primary" /> 10 ans d'expérience
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Au service des marques marocaines, de la conception au suivi.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust bar */}
-      <section className="border-b border-border bg-secondary/40 py-10">
-        <div className="mx-auto max-w-6xl px-5">
-          <p className="text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Ils m'ont fait confiance
+    <PageShell flush>
+      {/* Intro / hero */}
+      <section className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-36 pb-24 text-center">
+        <div key={introKey} className="w-full">
+          <IntroSketch />
+          <h1 className="fade-up mt-10 text-3xl tracking-[0.3em] sm:text-5xl" style={{ "--d": "3.2s" } as React.CSSProperties}>
+            {BRAND.name}
+          </h1>
+          <p className="fade-up tracked mt-4 text-[11px] opacity-80 sm:text-xs" style={{ "--d": "3.5s" } as React.CSSProperties}>
+            Infographiste &amp; développeur · {BRAND.city}
           </p>
-          <div className="mt-6 grid grid-cols-3 gap-6 sm:grid-cols-4 lg:grid-cols-6">
-            {REFERENCES.slice(0, 6).map(([name, src]) => (
-              <div
-                key={name}
-                className="flex aspect-square items-center justify-center overflow-hidden rounded-md bg-background p-3"
+          <a
+            href="#bienvenue"
+            aria-label="Défiler vers le contenu"
+            className="fade-up mx-auto mt-8 block w-fit"
+            style={{ "--d": "3.9s" } as React.CSSProperties}
+          >
+            <svg viewBox="0 0 24 48" className="bob h-12 w-6" fill="none" stroke="currentColor" strokeWidth="1.2">
+              <path d="M12 2v42M4 36l8 9 8-9" />
+            </svg>
+          </a>
+        </div>
+        <button
+          onClick={() => setIntroKey((k) => k + 1)}
+          className="tracked absolute bottom-5 left-5 border border-border px-4 py-2.5 text-[10px] opacity-80 transition-opacity hover:opacity-100"
+        >
+          Rejouer l'intro
+        </button>
+      </section>
+
+      {/* Welcome */}
+      <section id="bienvenue" className="mx-auto grid max-w-6xl gap-10 px-6 py-24 sm:py-32 lg:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <p className="tracked text-[11px] opacity-75">Bienvenue</p>
+          <h2 className="mt-4 text-3xl leading-[1.25] sm:text-5xl">
+            Des marques et des sites,
+            <br />
+            conçus avec soin.
+          </h2>
+        </Reveal>
+        <Reveal delay={150} className="lg:pt-10">
+          <p className="max-w-lg text-lg leading-relaxed font-light">
+            {BRAND.owner}, infographiste, webdesigner et développeur freelance à {BRAND.city}.
+            Identité visuelle, print et sites web sur mesure : un seul interlocuteur, de la première idée à la mise en ligne.
+          </p>
+          <dl className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
+            {STATS.map((s) => (
+              <div key={s.label}>
+                <dt className="font-display text-3xl">{s.value}</dt>
+                <dd className="tracked mt-2 text-[10px] leading-relaxed opacity-75">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </section>
+
+      {/* Atmosphere band */}
+      <ParallaxBand src={BAND_IMAGE} alt="Palette de peinture, pinceaux et tubes : l'atelier créatif">
+        <Reveal>
+          <h2 className="max-w-3xl text-2xl leading-snug sm:text-4xl">
+            Une identité forte,
+            <br />
+            des supports qui prennent leur temps.
+          </h2>
+        </Reveal>
+      </ParallaxBand>
+
+      {/* Signatures: services */}
+      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <Reveal>
+          <p className="tracked text-[11px] opacity-75">Signatures</p>
+        </Reveal>
+        <ul className="mt-8 divide-y divide-border border-y border-border">
+          {SERVICES.map((s, i) => (
+            <Reveal as="li" key={s.slug} delay={i * 90}>
+              <Link
+                to="/services"
+                className="group grid items-center gap-4 py-8 sm:grid-cols-[1fr_1.2fr_auto] sm:gap-10"
               >
-                <img src={src} alt={`Logo ${name}`} loading="lazy" className="max-h-full w-full object-contain" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h2 className="text-3xl font-bold sm:text-4xl">Ce que je réalise pour vous</h2>
-            <p className="mt-3 max-w-2xl text-muted-foreground">
-              Je mets mes compétences au service de vos projets : de la stratégie de marque à la
-              réalisation, puis au suivi.
-            </p>
-          </div>
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:opacity-80"
-          >
-            Tous les services <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {SERVICES.map((s) => (
-            <Link
-              key={s.slug}
-              to="/services"
-              className="surface-card group overflow-hidden rounded-lg transition-transform hover:-translate-y-1"
-            >
-              <img
-                src={s.image}
-                alt={s.title}
-                loading="lazy"
-                className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="p-6">
-                <h3 className="text-lg font-bold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.short}</p>
-              </div>
-            </Link>
+                <h3 className="text-2xl transition-transform duration-500 group-hover:translate-x-2 sm:text-3xl">
+                  {s.title}
+                </h3>
+                <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{s.short}</p>
+                <span aria-hidden className="text-2xl transition-transform duration-500 group-hover:translate-x-2">
+                  ⟶
+                </span>
+              </Link>
+            </Reveal>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Why Hdesign */}
-      <section className="border-y border-border bg-secondary/60">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="text-3xl font-bold sm:text-4xl">Pourquoi travailler avec Hdesign</h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map((v) => (
-              <div key={v.title}>
-                <h3 className="text-lg font-bold">{v.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured work */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="text-3xl font-bold sm:text-4xl">Réalisations récentes</h2>
-          <Link
-            to="/portfolio"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:opacity-80"
-          >
-            Voir tout le portfolio <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {featuredProjects.map((p) => (
-            <Link
-              key={p.slug}
-              to="/portfolio/$slug"
-              params={{ slug: p.slug }}
-              className="surface-card group overflow-hidden rounded-lg transition-transform hover:-translate-y-1"
-            >
-              <img
-                src={p.cover}
-                alt={`Projet ${p.name}`}
-                loading="lazy"
-                className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="p-6">
-                <span className="text-xs uppercase tracking-[0.2em] text-primary">{p.category}</span>
-                <h3 className="mt-2 text-lg font-bold">{p.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* Works: pinned horizontal scroll */}
+      <WorksTrack projects={PROJECTS} />
 
       {/* Process */}
-      <section className="border-t border-border bg-secondary/60">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="text-3xl font-bold sm:text-4xl">Comment ça se passe</h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((step, i) => (
-              <div key={step.title} className="surface-card rounded-lg p-6">
-                <span className="font-display text-3xl font-extrabold text-gradient-ember">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-4 text-lg font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-              </div>
-            ))}
-          </div>
+      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <Reveal>
+          <p className="tracked text-[11px] opacity-75">Méthode</p>
+          <h2 className="mt-4 max-w-2xl text-3xl leading-[1.25] sm:text-5xl">Comment ça se passe.</h2>
+        </Reveal>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[2rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {PROCESS_STEPS.map((step, i) => (
+            <Reveal key={step.title} delay={i * 100} className="bg-background p-8">
+              <span className="font-display text-4xl opacity-60">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-6 text-lg">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="surface-card overflow-hidden rounded-xl">
-          <div className="grid gap-10 p-8 md:grid-cols-2 md:items-center md:p-12">
-            <div>
-              <h2 className="text-3xl font-bold sm:text-4xl">
-                Parlons de <span className="text-gradient-ember">votre projet</span>
-              </h2>
-              <p className="mt-4 max-w-md text-muted-foreground">
-                Un logo, une refonte, un site e-commerce ou une campagne print ? Décrivez votre besoin,
-                je reviens vers vous avec une proposition claire et un délai précis.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 md:justify-end">
-              <Link
-                to="/contact"
-                className="btn-gradient rounded-full px-6 py-3 text-sm font-semibold shadow-[var(--shadow-ember)] transition-transform hover:-translate-y-0.5"
-              >
-                Demander un devis gratuit
-              </Link>
-              <Link
-                to="/a-propos"
-                className="rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
-              >
-                En savoir plus
-              </Link>
-            </div>
+      {/* Contact */}
+      <section className="mx-auto max-w-6xl px-6 pb-28 sm:pb-36">
+        <Reveal className="glass rounded-[2.5rem] px-8 py-16 text-center sm:px-16 sm:py-24">
+          <p className="tracked text-[11px] opacity-75">Contact</p>
+          <h2 className="mx-auto mt-4 max-w-2xl text-3xl leading-[1.25] sm:text-5xl">
+            Parlons de votre projet.
+          </h2>
+          <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Un logo, une refonte, un site e-commerce ou une campagne print ? Décrivez votre besoin, je reviens vers vous avec une proposition claire et un délai précis.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link to="/contact" className="btn-gradient rounded-full px-8 py-3.5 text-xs font-medium">
+              Demander un devis
+            </Link>
+            <a
+              href={`https://wa.me/${BRAND.whatsapp}`}
+              target="_blank"
+              rel="noreferrer"
+              className="tracked inline-flex items-center gap-2 rounded-full border border-border px-8 py-3.5 text-xs transition-colors hover:bg-secondary"
+            >
+              <MessageCircle className="h-4 w-4" /> WhatsApp
+            </a>
           </div>
-        </div>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-10">
+            <a href={tel(BRAND.phoneDesign)} className="inline-flex items-center gap-2">
+              <Phone className="h-4 w-4" />
+              <span className="tracked text-[10px] opacity-75">Infographiste</span>
+              <span className="font-medium">{BRAND.phoneDesign}</span>
+            </a>
+            <a href={tel(BRAND.phoneDev)} className="inline-flex items-center gap-2">
+              <Phone className="h-4 w-4" />
+              <span className="tracked text-[10px] opacity-75">Développeur</span>
+              <span className="font-medium">{BRAND.phoneDev}</span>
+            </a>
+          </div>
+        </Reveal>
       </section>
     </PageShell>
   );
