@@ -2,14 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { Phone, MessageCircle, MapPin } from "lucide-react";
 
 import { BRAND, NAV_LINKS, SERVICES } from "@/lib/site-data";
+import { Logo } from "@/components/site/Logo";
 
 export function Footer() {
   return (
     <footer className="border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" className="font-display text-lg tracking-[0.3em] uppercase">
-            Hdesign
+          <Link to="/" aria-label={BRAND.name}>
+            <Logo />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
             {BRAND.owner}, {BRAND.tagline.toLowerCase()} à {BRAND.city}. Identité visuelle, print et

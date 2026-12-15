@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 const d = (s: number): CSSProperties => ({ "--d": `${s}s` }) as CSSProperties;
 
-/** Row of small "H" marks, drawn as one path per mark so they can trace in sequence. */
+/** Row of small "M" marks, drawn as one path per mark so they can trace in sequence. */
 function HPattern() {
   const marks: { x: number; y: number }[] = [];
   for (let row = 0; row < 3; row++) {
@@ -16,7 +16,7 @@ function HPattern() {
         <path
           key={i}
           pathLength={1}
-          d={`M${m.x} ${m.y}v12M${m.x + 8} ${m.y}v12M${m.x} ${m.y + 6}h8`}
+          d={`M${m.x} ${m.y + 12}V${m.y}l5 7 5 -7v12`}
           style={d(0.6 + (i % 24) * 0.035 + Math.floor(i / 24) * 0.12)}
         />
       ))}
@@ -33,7 +33,7 @@ export function IntroSketch() {
     <svg
       viewBox="0 0 720 520"
       role="img"
-      aria-label="Croquis d'un atelier : un écran de code et une courbe vectorielle sous l'enseigne Hdesign"
+      aria-label="Croquis d'un atelier : un écran de code et une courbe vectorielle sous l'enseigne Med Design Studio"
       className="sketch mx-auto w-full max-w-[720px] text-foreground"
       fill="none"
       stroke="currentColor"
@@ -58,11 +58,10 @@ export function IntroSketch() {
       <line pathLength={1} x1="20" y1="170" x2="700" y2="170" style={d(0.3)} />
       <HPattern />
 
-      {/* sign: big H monogram */}
+      {/* sign: big M monogram */}
       <g strokeWidth="2.4">
-        <path pathLength={1} d="M330 58v82" style={d(1.6)} />
-        <path pathLength={1} d="M390 58v82" style={d(1.8)} />
-        <path pathLength={1} d="M330 99h60" style={d(2.0)} />
+        <path pathLength={1} d="M326 136V62l34 46 34 -46v74" style={d(1.6)} />
+        <circle pathLength={1} cx="360" cy="108" r="5" style={d(2.1)} />
         <rect pathLength={1} x="308" y="44" width="104" height="110" rx="18" style={d(1.4)} />
       </g>
 

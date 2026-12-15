@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 
 import { BRAND, NAV_LINKS } from "@/lib/site-data";
+import { Logo } from "@/components/site/Logo";
 
 const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
 
@@ -31,8 +32,8 @@ export function Header() {
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex flex-col items-center px-4 pt-4">
         <div className="glass pointer-events-auto flex items-center gap-5 rounded-full py-2.5 pr-3 pl-6 sm:gap-8 sm:pl-7">
-          <Link to="/" className="font-display text-sm tracking-[0.3em] whitespace-nowrap uppercase">
-            Hdesign
+          <Link to="/" aria-label={BRAND.name}>
+            <Logo />
           </Link>
           <span aria-hidden className="hidden h-4 w-px bg-border md:block" />
           <nav className="hidden items-center gap-7 md:flex">
@@ -84,7 +85,7 @@ export function Header() {
         className={`fixed inset-0 z-50 flex flex-col bg-background px-8 py-6 transition-all duration-500 md:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
         <div className="flex items-center justify-between">
-          <span className="font-display text-sm tracking-[0.3em] uppercase">Hdesign</span>
+          <Logo />
           <button
             aria-label="Fermer le menu"
             onClick={() => setOpen(false)}

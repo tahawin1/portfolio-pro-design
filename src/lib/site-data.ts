@@ -1,5 +1,6 @@
 export const BRAND = {
-  name: "Hdesign",
+  name: "Med Design Studio",
+  domain: "meddesignstudio.com",
   owner: "Mohamed Nassik",
   city: "Casablanca",
   country: "Maroc",

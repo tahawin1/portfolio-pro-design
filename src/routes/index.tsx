@@ -8,7 +8,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { WorksTrack } from "@/components/site/WorksTrack";
 import { BRAND, PROCESS_STEPS, PROJECTS, SERVICES, STATS } from "@/lib/site-data";
 
-const TITLE = "Infographiste & Développeur Freelance à Casablanca | Hdesign";
+const TITLE = "Infographiste & Développeur Freelance à Casablanca | Med Design Studio";
 const DESCRIPTION =
   "Mohamed Nassik, infographiste, webdesigner et développeur freelance à Casablanca depuis 10 ans : identité visuelle, print, sites web sur mesure.";
 const BAND_IMAGE = "https://hdesign.ma/style/images/art/freelance_maroc.jpg";
@@ -86,7 +86,7 @@ function Index() {
       <section className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-36 pb-24 text-center">
         <div key={introKey} className="w-full">
           <IntroSketch />
-          <h1 className="fade-up mt-10 text-3xl tracking-[0.3em] sm:text-5xl" style={{ "--d": "3.2s" } as React.CSSProperties}>
+          <h1 className="fade-up mt-10 text-2xl tracking-[0.22em] sm:text-5xl sm:tracking-[0.3em]" style={{ "--d": "3.2s" } as React.CSSProperties}>
             {BRAND.name}
           </h1>
           <p className="fade-up tracked mt-4 text-[11px] opacity-80 sm:text-xs" style={{ "--d": "3.5s" } as React.CSSProperties}>
