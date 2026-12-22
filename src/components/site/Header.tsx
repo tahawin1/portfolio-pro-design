@@ -71,11 +71,11 @@ export function Header() {
           aria-hidden={scrolled}
         >
           <a href={tel(BRAND.phoneDesign)} className="hover:opacity-100" tabIndex={scrolled ? -1 : 0}>
-            Infographiste · <span className="font-medium">{BRAND.phoneDesign}</span>
+            Mohamed, infographiste · <span className="font-medium">{BRAND.phoneDesign}</span>
           </a>
           <span aria-hidden>/</span>
           <a href={tel(BRAND.phoneDev)} className="hover:opacity-100" tabIndex={scrolled ? -1 : 0}>
-            Développeur · <span className="font-medium">{BRAND.phoneDev}</span>
+            Najah, développeur · <span className="font-medium">{BRAND.phoneDev}</span>
           </a>
         </div>
       </header>
@@ -109,12 +109,12 @@ export function Header() {
         <div className="mt-auto space-y-3 border-t border-border pt-6 text-sm">
           <a href={tel(BRAND.phoneDesign)} className="flex items-center gap-3">
             <Phone className="h-4 w-4" />
-            <span className="tracked text-[11px] opacity-75">Infographiste</span>
+            <span className="tracked text-[11px] opacity-75">Mohamed · Infographiste</span>
             <span className="font-medium">{BRAND.phoneDesign}</span>
           </a>
           <a href={tel(BRAND.phoneDev)} className="flex items-center gap-3">
             <Phone className="h-4 w-4" />
-            <span className="tracked text-[11px] opacity-75">Développeur</span>
+            <span className="tracked text-[11px] opacity-75">Najah · Développeur</span>
             <span className="font-medium">{BRAND.phoneDev}</span>
           </a>
         </div>

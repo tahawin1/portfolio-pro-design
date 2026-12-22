@@ -78,17 +78,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MedStudio — Infographiste & Développeur Freelance à Casablanca" },
+      { title: "MedStudio — Infographiste & Développeur web à Casablanca" },
       {
         name: "description",
         content:
-          "Mohamed Nassik, infographiste, webdesigner et développeur freelance à Casablanca : identité visuelle, print, sites web sur mesure.",
+          "Mohamed Nassik (infographiste) et Najah Taha (développeur web) à Casablanca : identité visuelle, print, sites web sur mesure.",
       },
       { name: "author", content: "MedStudio" },
-      { property: "og:title", content: "MedStudio — Infographiste & Développeur Freelance à Casablanca" },
+      { property: "og:title", content: "MedStudio — Infographiste & Développeur web à Casablanca" },
       {
         property: "og:description",
-        content: "Identité visuelle, print et sites web sur mesure, par un freelance basé à Casablanca.",
+        content: "Identité visuelle, print et sites web sur mesure, par un duo infographiste et développeur basé à Casablanca.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -11,7 +11,7 @@ import {
 import { BRAND, FAQ, PROJECTS, SERVICES } from "@/lib/site-data";
 
 const DESCRIPTION =
-  "Identité visuelle, design web & développement, print & packaging : les services de Mohamed Nassik, freelance à Casablanca.";
+  "Identité visuelle, design web & développement, print & packaging : les services de MedStudio à Casablanca.";
 
 export const Route = createFileRoute("/services")({
   head: () => {

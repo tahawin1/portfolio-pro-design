@@ -4,7 +4,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { BRAND, PROJECTS, STATS, VALUES } from "@/lib/site-data";
 
 const DESCRIPTION =
-  "Infographiste devenu aussi développeur, Mohamed Nassik accompagne les marques marocaines depuis 10 ans, de l'identité visuelle au site web.";
+  "MedStudio réunit Mohamed Nassik, infographiste, et Najah Taha, développeur web et ingénieur en cybersécurité, à Casablanca : de l'identité visuelle au site web sécurisé.";
 const PORTRAIT_IMAGE = "https://hdesign.ma/style/images/art/Identit%C3%A9-de-Marque.jpg";
 
 export const Route = createFileRoute("/a-propos")({
@@ -24,20 +24,20 @@ export const Route = createFileRoute("/a-propos")({
 
 const timeline = [
   {
-    title: "Les débuts en design",
-    text: "Premiers pas dans le graphisme et le print, au contact direct des imprimeurs et des petites marques marocaines.",
+    title: "Appel découverte",
+    text: "Un échange pour comprendre votre activité, vos objectifs et vos contraintes, sans jargon.",
   },
   {
-    title: "Spécialisation identité de marque",
-    text: "Montée en compétence sur des projets d'identité visuelle complets, du logo à la charte graphique.",
+    title: "Maquette validée",
+    text: "Logo, supports ou maquette du site : vous validez la direction avant toute production.",
   },
   {
-    title: "Élargissement au web",
-    text: "Ajout du développement web aux compétences, pour accompagner les marques jusqu'à la mise en ligne.",
+    title: "Création et développement",
+    text: "Chacun dans son domaine : identité et print côté infographie, site sécurisé côté développement.",
   },
   {
-    title: "Aujourd'hui",
-    text: "Un accompagnement de bout en bout — identité, print et web — pour des dizaines de marques marocaines.",
+    title: "Livraison et suivi",
+    text: "Fichiers prêts à imprimer, site en ligne, puis un suivi pour garder une image cohérente.",
   },
 ];
 
@@ -62,17 +62,16 @@ function AboutPage() {
               À propos
             </p>
             <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-5xl">
-              {BRAND.owner}, <span className="text-gradient-ember">designer & développeur</span>
+              Un infographiste et un développeur, <span className="text-gradient-ember">un seul projet</span>
             </h1>
             <p className="mt-6 leading-relaxed text-muted-foreground">
-              Depuis 10 ans à {BRAND.city}, j'aide des marques marocaines à construire une image
-              cohérente : de la création d'un logo à la mise en ligne d'un site web, en passant par
-              tous les supports imprimés qui font le quotidien d'une entreprise.
+              À {BRAND.city}, {BRAND.designer} et {BRAND.developer} accompagnent les marques marocaines
+              de bout en bout : de la création d'un logo à la mise en ligne d'un site web, en passant par
+              tous les supports imprimés du quotidien.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Après plusieurs années comme graphiste, j'ai ajouté le développement web à mes
-              compétences pour pouvoir accompagner mes clients jusqu'au bout — sans avoir à
-              coordonner plusieurs prestataires qui ne se parlent pas entre eux.
+              Un brief unique, une identité cohérente du premier visuel au dernier écran, et un site
+              construit avec les bons réflexes de sécurité.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -97,6 +96,50 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* Team */}
+      <section className="border-b border-border">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 md:grid-cols-2">
+          <article className="surface-card rounded-lg p-8">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary">Infographiste</p>
+            <h2 className="mt-3 text-2xl font-bold">{BRAND.designer}</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Identité visuelle, print et packaging. Il donne à chaque marque une image cohérente, du logo
+              à la charte graphique, des brochures aux étiquettes prêtes à imprimer.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2 text-xs">
+              {["Logo & charte", "Print", "Packaging", "Mockups"].map((t) => (
+                <li key={t} className="rounded-full border border-border px-3 py-1">{t}</li>
+              ))}
+            </ul>
+            <a href={`tel:${BRAND.phoneDesign.replace(/\s/g, "")}`} className="mt-6 inline-block text-sm font-semibold">
+              {BRAND.phoneDesign}
+            </a>
+          </article>
+          <article className="surface-card rounded-lg p-8">
+            <p className="text-xs uppercase tracking-[0.2em] text-primary">Développeur web</p>
+            <h2 className="mt-3 text-2xl font-bold">{BRAND.developer}</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Ingénieur en cybersécurité de formation, il crée des sites vitrines, des boutiques en ligne et
+              des applications sur mesure, avec HTTPS, formulaires protégés et données clients traitées avec
+              rigueur dès la conception.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2 text-xs">
+              {["Sites vitrines", "Boutiques en ligne", "Applications", "Cybersécurité"].map((t) => (
+                <li key={t} className="rounded-full border border-border px-3 py-1">{t}</li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+              <a href={`tel:${BRAND.phoneDev.replace(/\s/g, "")}`} className="font-semibold">
+                {BRAND.phoneDev}
+              </a>
+              <a href={BRAND.developerSite} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                najahweb.ma
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       {/* Stats */}
       <section className="border-b border-border bg-secondary/40">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-14 sm:grid-cols-4">
@@ -111,7 +154,7 @@ function AboutPage() {
 
       {/* Timeline */}
       <section className="mx-auto max-w-6xl px-5 py-20">
-        <h2 className="text-3xl font-bold sm:text-4xl">Le parcours</h2>
+        <h2 className="text-3xl font-bold sm:text-4xl">Comment nous travaillons</h2>
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {timeline.map((step, i) => (
             <div key={step.title} className="surface-card rounded-lg p-6">
@@ -129,7 +172,7 @@ function AboutPage() {
       <section className="border-y border-border bg-secondary/60">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">Ce qui guide mon travail</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Ce qui guide notre travail</h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {VALUES.map((v) => (
                 <div key={v.title}>

@@ -13,8 +13,8 @@ export function Footer() {
             <Logo />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            {BRAND.owner}, {BRAND.tagline.toLowerCase()} à {BRAND.city}. Identité visuelle, print et
-            sites web, un seul interlocuteur.
+            {BRAND.designer}, infographiste, et {BRAND.developer}, développeur web, à {BRAND.city}.
+            Identité visuelle, print et sites web, un seul projet.
           </p>
         </div>
 

@@ -14,9 +14,9 @@ import { WebShowcase } from "@/components/site/WebShowcase";
 import { WorksTrack } from "@/components/site/WorksTrack";
 import { BRAND, PROCESS_STEPS, PROJECTS, REFERENCES, SERVICES, STATS } from "@/lib/site-data";
 
-const TITLE = "Infographiste & Développeur Freelance à Casablanca | MedStudio";
+const TITLE = "Infographiste & Développeur web à Casablanca | MedStudio";
 const DESCRIPTION =
-  "Mohamed Nassik, infographiste, webdesigner et développeur freelance à Casablanca depuis 10 ans : identité visuelle, print, sites web sur mesure.";
+  "Mohamed Nassik (infographiste) et Najah Taha (développeur web) à Casablanca : identité visuelle, print, sites web sur mesure.";
 const BAND_IMAGE = "https://hdesign.ma/style/images/art/freelance_maroc.jpg";
 const HERO_IMAGE = "https://hdesign.ma/style/images/art/freelance_maroc.jpg";
 
@@ -261,8 +261,8 @@ function Index() {
         </div>
         <Reveal delay={150} className="lg:pt-10">
           <p className="max-w-lg text-lg leading-relaxed font-light">
-            {BRAND.owner}, infographiste, webdesigner et développeur freelance à {BRAND.city}.
-            Identité visuelle, print et sites web sur mesure : un seul interlocuteur, de la première idée à la mise en ligne.
+            {BRAND.designer}, infographiste, et {BRAND.developer}, développeur web, à {BRAND.city}.
+            Identité visuelle, print et sites web sur mesure : un seul projet, de la première idée à la mise en ligne.
           </p>
           <dl className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
             {STATS.map((s) => (
@@ -342,7 +342,7 @@ function Index() {
             <p className="tracked text-[11px] opacity-75">Contact</p>
             <SplitText text="Parlons de votre projet." className="mx-auto mt-4 max-w-2xl text-3xl leading-[1.25] sm:text-5xl" />
             <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Un logo, une refonte, un site e-commerce ou une campagne print ? Décrivez votre besoin, je reviens vers vous avec une proposition claire et un délai précis.
+              Un logo, une refonte, un site e-commerce ou une campagne print ? Décrivez votre besoin, nous revenons vers vous avec une proposition claire et un délai précis.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Magnetic>
@@ -364,12 +364,12 @@ function Index() {
             <div className="mt-10 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-10">
               <a href={tel(BRAND.phoneDesign)} className="inline-flex items-center gap-2">
                 <Phone className="h-4 w-4" />
-                <span className="tracked text-[10px] opacity-75">Infographiste</span>
+                <span className="tracked text-[10px] opacity-75">Mohamed · Infographiste</span>
                 <span className="font-medium">{BRAND.phoneDesign}</span>
               </a>
               <a href={tel(BRAND.phoneDev)} className="inline-flex items-center gap-2">
                 <Phone className="h-4 w-4" />
-                <span className="tracked text-[10px] opacity-75">Développeur</span>
+                <span className="tracked text-[10px] opacity-75">Najah · Développeur</span>
                 <span className="font-medium">{BRAND.phoneDev}</span>
               </a>
             </div>

@@ -1,12 +1,15 @@
 export const BRAND = {
   name: "MedStudio",
-  owner: "Mohamed Nassik",
+  owner: "Mohamed Nassik & Najah Taha",
+  designer: "Mohamed Nassik",
+  developer: "Najah Taha",
+  developerSite: "https://www.najahweb.ma",
   city: "Casablanca",
   country: "Maroc",
-  tagline: "Infographiste, webdesigner & développeur freelance",
+  tagline: "Infographiste & développeur web",
   phoneDesign: "+212 675 33 73 18",
-  phoneDev: "+212 660 59 48 46",
-  whatsapp: "212660594846",
+  phoneDev: "+212 663 39 40 14",
+  whatsapp: "212663394014",
   email: "contact@hdesign.ma",
 };
 
@@ -20,7 +23,7 @@ export const NAV_LINKS = [
 
 export const STATS = [
   { value: "10", label: "ans d'expérience" },
-  { value: "1", label: "interlocuteur unique" },
+  { value: "2", label: "experts, un seul projet" },
   { value: "100+", label: "projets livrés" },
   { value: "48h", label: "premiers visuels" },
 ];
@@ -80,7 +83,7 @@ export const SERVICES: Service[] = [
     short: "Affiches, brochures, catalogues, étiquettes et packaging prêts pour l'impression.",
     image: "https://hdesign.ma/style/images/art/Print%20Design.jpg",
     description:
-      "Du flyer événementiel au packaging de série, chaque support imprimé est préparé avec un fichier propre, aux bonnes normes d'impression, prêt à partir chez votre imprimeur — ou je m'occupe du suivi de fabrication pour vous.",
+      "Du flyer événementiel au packaging de série, chaque support imprimé est préparé avec un fichier propre, aux bonnes normes d'impression, prêt à partir chez votre imprimeur — ou nous nous occupons du suivi de fabrication pour vous.",
     features: [
       "Affiches, flyers, brochures et catalogues",
       "Packaging et étiquettes pour produits alimentaires et cosmétiques",
@@ -732,7 +735,7 @@ export const PROJECTS: Project[] = [
       intro: [
         "Le Pressing Zerktouni propose le nettoyage à sec, la blanchisserie, les rideaux, les sacs et les tapis, avec un service express en 6 heures et la livraison à domicile.",
         "Le site devait rassurer et simplifier : montrer le savoir-faire, afficher les promotions et les prix, et laisser le client commander ou appeler tout de suite, depuis son téléphone.",
-        "Mon travail : la conception de l'interface, le développement du site et sa mise en ligne.",
+        "Notre travail : la conception de l'interface, le développement du site et sa mise en ligne.",
       ],
       facts: [
         { value: "6h", label: "service express" },
@@ -787,7 +790,7 @@ export const PROJECTS: Project[] = [
       intro: [
         "L'Hôtel Ryad, à Nador, accueille ses clients dans un cadre chaleureux, avec un restaurant panoramique. Son site devait donner envie de réserver : de belles photos, des chambres bien présentées, une ambiance.",
         "Une identité chaude, ivoire et or, des titres en serif élégant, et un bouton Réserver toujours accessible. Le site se lit aussi en arabe, avec un bouton de bascule dans l'en-tête.",
-        "Mon travail : la conception de l'interface, le développement du site et sa mise en ligne.",
+        "Notre travail : la conception de l'interface, le développement du site et sa mise en ligne.",
       ],
       facts: [
         { value: "3★", label: "hôtel classé, à Nador" },
@@ -842,7 +845,7 @@ export const PROJECTS: Project[] = [
       intro: [
         "Zuoss Shop vend des comptes de jeux, des clés d'activation et des cartes cadeaux pour Steam, PlayStation et Xbox, avec des prix en dirhams et une livraison instantanée.",
         "L'interface adopte les codes du jeu vidéo : mode sombre, néons cyan et violet, grandes jaquettes, bandeau d'offres. Des sections Tendances et Meilleures ventes mettent en avant les produits qui se vendent.",
-        "Mon travail : la conception de l'interface, le développement de la boutique et sa mise en ligne.",
+        "Notre travail : la conception de l'interface, le développement de la boutique et sa mise en ligne.",
       ],
       facts: [
         { value: "3", label: "plateformes : Steam, PlayStation, Xbox" },
@@ -897,7 +900,7 @@ export const PROJECTS: Project[] = [
       intro: [
         "NeuralPulse est un blog qui suit l'intelligence artificielle, la robotique, le machine learning, la vision par ordinateur, le traitement du langage et l'industrie 4.0, en anglais et en français.",
         "Le design joue la carte du high-tech : fond noir, dégradés cyan et violet, titre animé, grandes images d'articles. La page d'accueil guide le lecteur : article à la une, domaines, newsletter.",
-        "Mon travail : la conception de l'interface, le développement du blog et sa mise en ligne.",
+        "Notre travail : la conception de l'interface, le développement du blog et sa mise en ligne.",
       ],
       facts: [
         { value: "2", label: "langues : anglais et français" },
@@ -952,7 +955,7 @@ export const PROJECTS: Project[] = [
       intro: [
         "Taj Auto Accessoire est un spécialiste casablancais des accessoires automobiles : housses, tapis sur mesure, cache-volants, éclairage et produits d'entretien.",
         "Le site devait faire ressortir les produits : fond noir, accent orange, titre fort, avec des collections en cartes, des promotions et des nouveautés. Favoris, panier et page de localisation complètent le parcours.",
-        "Mon travail : la conception de l'interface, le développement de la boutique et sa mise en ligne.",
+        "Notre travail : la conception de l'interface, le développement de la boutique et sa mise en ligne.",
       ],
       facts: [
         { value: "3", label: "collections : housses, tapis, cache-volants" },
@@ -1065,8 +1068,8 @@ export const PROCESS_STEPS = [
 
 export const VALUES = [
   {
-    title: "Interlocuteur unique",
-    text: "Du brief à la mise en ligne, vous échangez avec une seule personne qui connaît votre projet de A à Z.",
+    title: "Deux experts, un seul projet",
+    text: "Un infographiste et un développeur qui travaillent ensemble : le brief est unique, du logo au site en ligne.",
   },
   {
     title: "Réactivité",
@@ -1096,7 +1099,7 @@ export const FAQ = [
   {
     question: "Travaillez-vous en dehors de Casablanca ?",
     answer:
-      "Oui. Basé à Casablanca, j'interviens dans tout le Maroc et à l'international — la majorité des échanges se font à distance (téléphone, WhatsApp, visio).",
+      "Oui. Basés à Casablanca, nous intervenons dans tout le Maroc et à l'international — la majorité des échanges se font à distance (téléphone, WhatsApp, visio).",
   },
   {
     question: "Combien de révisions sont incluses ?",

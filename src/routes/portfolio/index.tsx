@@ -5,7 +5,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { BRAND, PROJECTS } from "@/lib/site-data";
 
 const DESCRIPTION =
-  "Découvrez les réalisations de Mohamed Nassik : identités visuelles, packagings, affiches et sites web pour des marques marocaines.";
+  "Découvrez les réalisations de MedStudio : identités visuelles, packagings, affiches et sites web pour des marques marocaines.";
 
 export const Route = createFileRoute("/portfolio/")({
   head: () => {

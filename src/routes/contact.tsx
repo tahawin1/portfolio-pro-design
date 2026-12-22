@@ -55,7 +55,7 @@ function ContactPage() {
             Parlons de <span className="text-gradient-ember">votre projet</span>
           </h1>
           <p className="mt-6 max-w-xl text-muted-foreground">
-            Décrivez votre besoin en quelques lignes, je reviens vers vous avec une proposition
+            Décrivez votre besoin en quelques lignes, nous revenons vers vous avec une proposition
             claire et un délai précis.
           </p>
         </div>
@@ -70,7 +70,7 @@ function ContactPage() {
             >
               <Phone className="h-5 w-5 shrink-0 text-primary" />
               <div>
-                <p className="text-xs text-muted-foreground">Infographiste</p>
+                <p className="text-xs text-muted-foreground">Mohamed Nassik · Infographiste</p>
                 <p className="font-semibold">{BRAND.phoneDesign}</p>
               </div>
             </a>
@@ -80,7 +80,7 @@ function ContactPage() {
             >
               <Phone className="h-5 w-5 shrink-0 text-primary" />
               <div>
-                <p className="text-xs text-muted-foreground">Développeur</p>
+                <p className="text-xs text-muted-foreground">Najah Taha · Développeur web</p>
                 <p className="font-semibold">{BRAND.phoneDev}</p>
               </div>
             </a>
