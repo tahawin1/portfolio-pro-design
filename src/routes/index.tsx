@@ -7,7 +7,6 @@ import { Magnetic } from "@/components/site/Magnetic";
 import { Marquee } from "@/components/site/Marquee";
 import { SplitText } from "@/components/site/SplitText";
 
-import { IntroSketch } from "@/components/site/IntroSketch";
 import { PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/site/Reveal";
 import { WebShowcase } from "@/components/site/WebShowcase";
@@ -152,55 +151,60 @@ function ServiceList() {
   );
 }
 
+function HeroVideo() {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  const [src, setSrc] = useState<{ video: string; poster: string }>({ video: "/video/hero-wide", poster: "/video/hero-wide-poster.jpg" });
+  const [still, setStill] = useState(false);
+
+  useEffect(() => {
+    const tall = window.matchMedia("(max-width: 700px), (orientation: portrait)").matches;
+    setSrc(tall ? { video: "/video/hero-tall", poster: "/video/hero-tall-poster.jpg" } : { video: "/video/hero-wide", poster: "/video/hero-wide-poster.jpg" });
+    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || still) return;
+    v.muted = true;
+    v.play().catch(() => {});
+  }, [src, still]);
+
+  return (
+    <div aria-hidden className="absolute inset-0 bg-[oklch(0.25_0.05_205)]">
+      <video
+        ref={ref}
+        key={src.video}
+        className="h-full w-full object-cover"
+        poster={src.poster}
+        autoPlay={!still}
+        muted
+        loop
+        playsInline
+        preload={still ? "none" : "auto"}
+      >
+        {!still && <source src={`${src.video}.webm`} type="video/webm" />}
+        {!still && <source src={`${src.video}.mp4`} type="video/mp4" />}
+      </video>
+      <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, oklch(0.2 0.045 205 / 0.35) 0%, transparent 30%, oklch(0.2 0.045 205 / 0.55) 100%)" }} />
+      <div className="absolute inset-x-0 bottom-0 h-40" style={{ background: "linear-gradient(to bottom, transparent, var(--background))" }} />
+    </div>
+  );
+}
+
 function Index() {
-  const [introKey, setIntroKey] = useState(0);
-  const hero = useRef<HTMLElement | null>(null);
-  const stage = useRef<HTMLDivElement | null>(null);
-
-  const onHeroMove = (e: React.PointerEvent) => {
-    const h = hero.current;
-    const st = stage.current;
-    if (!h || !st || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const r = h.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    h.style.setProperty("--mx", `${px * 100}%`);
-    h.style.setProperty("--my", `${py * 100}%`);
-    st.style.transform = `perspective(1100px) rotateY(${(px - 0.5) * 7}deg) rotateX(${(0.5 - py) * 5}deg)`;
-  };
-  const onHeroLeave = () => {
-    if (stage.current) stage.current.style.transform = "";
-  };
-
   return (
     <PageShell flush>
       {/* Intro / hero */}
-      <section
-        ref={hero}
-        onPointerMove={onHeroMove}
-        onPointerLeave={onHeroLeave}
-        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-36 pb-24 text-center"
-      >
-        {/* light that follows the pointer */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(520px circle at var(--mx,50%) var(--my,35%), oklch(0.98 0.04 190 / 0.5), transparent 65%)",
-          }}
-        />
-        <div key={introKey} className="relative w-full">
-          <div ref={stage} className="transition-transform duration-300 ease-out will-change-transform">
-            <IntroSketch />
-          </div>
-          <h1 className="fade-up mt-10 text-2xl tracking-[0.22em] sm:text-5xl sm:tracking-[0.3em]" style={{ "--d": "3.2s" } as React.CSSProperties}>
+      <section className="on-photo relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-36 pb-24 text-center">
+        <HeroVideo />
+        <div className="relative w-full">
+          <h1 className="fade-up text-4xl tracking-[0.22em] sm:text-7xl sm:tracking-[0.3em]" style={{ "--d": "0.3s" } as React.CSSProperties}>
             {BRAND.name}
           </h1>
-          <p className="fade-up tracked mt-4 text-[11px] opacity-80 sm:text-xs" style={{ "--d": "3.5s" } as React.CSSProperties}>
+          <p className="fade-up tracked mt-5 text-[11px] opacity-90 sm:text-xs" style={{ "--d": "0.7s" } as React.CSSProperties}>
             Infographiste &amp; développeur · {BRAND.city}
           </p>
-          <div className="fade-up mt-8 flex flex-col items-center gap-6" style={{ "--d": "3.9s" } as React.CSSProperties}>
+          <div className="fade-up mt-10 flex flex-col items-center gap-6" style={{ "--d": "1.1s" } as React.CSSProperties}>
             <Magnetic>
               <Link to="/contact" className="btn-gradient inline-block rounded-full px-8 py-3.5 text-xs font-medium">
                 Démarrer un projet
@@ -217,10 +221,10 @@ function Index() {
         {/* rotating availability badge */}
         <Link
           to="/contact"
-          aria-label="Disponible pour de nouveaux projets : contactez-moi"
+          aria-label="Disponible pour de nouveaux projets : contactez-nous"
           data-cursor="Écrire"
-          className="fade-up absolute right-6 bottom-10 hidden h-32 w-32 items-center justify-center sm:flex lg:right-14"
-          style={{ "--d": "4.2s" } as React.CSSProperties}
+          className="fade-up absolute right-6 bottom-10 hidden h-32 w-32 items-center justify-center sm:flex lg:right-28"
+          style={{ "--d": "1.4s" } as React.CSSProperties}
         >
           <svg viewBox="0 0 120 120" className="spin-slow absolute inset-0 h-full w-full" aria-hidden>
             <defs>
@@ -232,13 +236,6 @@ function Index() {
           </svg>
           <span className="font-display text-2xl">⟶</span>
         </Link>
-
-        <button
-          onClick={() => setIntroKey((k) => k + 1)}
-          className="tracked absolute bottom-5 left-5 border border-border px-4 py-2.5 text-[10px] opacity-80 transition-opacity hover:opacity-100"
-        >
-          Rejouer l'intro
-        </button>
       </section>
 
       {/* Giant outlined ticker */}
