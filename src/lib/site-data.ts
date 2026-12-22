@@ -579,6 +579,70 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "ifni",
+    name: "IFNI",
+    category: "Identité visuelle",
+    text: "Identité et étiquettes d'une marque de cosmétiques naturels : huiles d'argan et de figue de Barbarie, sérum à la vitamine C.",
+    description:
+      "IFNI Natural Cosmetics est une marque de soins naturels marocains. Création du logotype et des étiquettes de ses flacons compte-gouttes : huile d'argan, huile de figue de Barbarie et sérum à base d'argan avec vitamine C.",
+    highlights: ["Logotype", "Étiquettes", "Packaging cosmétique", "Mockups"],
+    cover: "/projects/ifni/serum-vitamine-c.jpg",
+    gallery: [
+      "/projects/ifni/argan-50ml.jpg",
+      "/projects/ifni/figue-barbarie.jpg",
+      "/projects/ifni/argan-mains.jpg",
+    ],
+    story: {
+      client: "IFNI Natural Cosmetics",
+      sector: "Cosmétique naturelle",
+      place: "Maroc",
+      services: ["Logotype", "Étiquettes", "Packaging cosmétique", "Mockups"],
+      tagline: "Des soins naturels, une identité sobre et reconnaissable.",
+      heading: "Naturel,\nsobre, précis.",
+      intro: [
+        "IFNI Natural Cosmetics propose des soins issus de produits marocains : huile d'argan, huile de figue de Barbarie, sérum à la vitamine C. Dans un univers où tout se ressemble, la marque devait être reconnue au premier regard.",
+        "Le logotype repose sur quatre lettres en capitales, finement tracées, avec la mention Natural Cosmetics en dessous. Il s'adapte à chaque flacon : sobre et noir sur fond blanc, vert pour l'argan, accompagné d'illustrations de plantes ou de fruits selon le produit.",
+        "Mon travail : le logotype, les étiquettes de chaque flacon et les mises en situation.",
+      ],
+      facts: [
+        { value: "4", label: "étiquettes dessinées" },
+        { value: "3", label: "produits : argan, figue de Barbarie, sérum" },
+        { value: "30 – 50 ml", label: "flacons compte-gouttes" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Le sérum",
+          title: "À base d'argan, avec la vitamine C.",
+          text: "Une étiquette orange et crème avec des tranches d'orange et un flacon ambré pour le sérum, un coffret assorti en arrière-plan, puis une version plus graphique en gris, avec le monogramme géant de la marque en filigrane.",
+          layout: "duo",
+          images: [
+            { src: "/projects/ifni/serum-vitamine-c.jpg", alt: "Flacon de sérum IFNI à la vitamine C avec étiquette orange et coffret", w: 1280, h: 1035, title: "Sérum vitamine C", caption: "Flacon ambré et coffret assorti, 30 ml." },
+            { src: "/projects/ifni/serum-argan-gris.jpg", alt: "Flacon de sérum à base d'argan IFNI, étiquette grise minimaliste", w: 479, h: 1280, title: "Sérum, version graphique", caption: "Monogramme géant en filigrane, 30 ml." },
+          ],
+        },
+        {
+          eyebrow: "02 · L'huile d'argan",
+          title: "Biologique, pour peaux sèches.",
+          text: "L'étiquette blanche accueille une aquarelle de noix d'argan et de feuilles, sur le flacon de 50 ml posé sur une pierre. Une seconde version, en arche dorée et étoiles, joue la carte du luxe discret.",
+          layout: "duo",
+          images: [
+            { src: "/projects/ifni/argan-50ml.jpg", alt: "Flacon d'huile d'argan IFNI 50 ml sur une pierre, avec noix d'argan", w: 1017, h: 1195, title: "Argan, version aquarelle", caption: "Huile d'argan biologique régénérante, 50 ml." },
+            { src: "/projects/ifni/argan-mains.jpg", alt: "Mains tenant un flacon d'huile d'argan IFNI avec étiquette arche dorée", w: 1140, h: 1280, title: "Argan, version dorée", caption: "Arche dorée et étoiles, 50 ml." },
+          ],
+        },
+        {
+          eyebrow: "03 · La figue de Barbarie",
+          title: "Un flacon transparent, des motifs gravés.",
+          text: "Pour l'huile de figue de Barbarie, un flacon en verre transparent et un motif dessiné à la main de feuilles et de raquettes, avec le bandeau noir du logotype.",
+          layout: "wide",
+          images: [
+            { src: "/projects/ifni/figue-barbarie.jpg", alt: "Flacon d'huile de figue de Barbarie IFNI posé à plat avec motif de plantes", w: 1208, h: 1137, title: "Figue de Barbarie", caption: "Motif végétal sur flacon transparent, 30 ml." },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "amayya",
     name: "Amayya",
     category: "Impression",
