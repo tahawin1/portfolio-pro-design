@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import { Magnetic } from "@/components/site/Magnetic";
 import { Reveal } from "@/components/site/Reveal";
@@ -9,6 +10,28 @@ import type { Project } from "@/lib/site-data";
 
 /** Home section: website projects in browser frames. A swipeable row on phones, a grid on larger screens. */
 export function WebShowcase({ projects }: { projects: Project[] }) {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(0);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const step = () => {
+    const row = rowRef.current;
+    const card = row?.firstElementChild as HTMLElement | null;
+    return card ? card.offsetWidth + parseFloat(getComputedStyle(row!).columnGap || "0") : 0;
+  };
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const onScroll = () => {
+      setActive(Math.min(projects.length - 1, Math.round(row.scrollLeft / Math.max(1, step()))));
+      setAtEnd(row.scrollLeft + row.clientWidth >= row.scrollWidth - 4);
+    };
+    onScroll();
+    row.addEventListener("scroll", onScroll, { passive: true });
+    return () => row.removeEventListener("scroll", onScroll);
+  }, [projects.length]);
+  const go = (dir: 1 | -1) => rowRef.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
+
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <Reveal>
@@ -24,9 +47,12 @@ export function WebShowcase({ projects }: { projects: Project[] }) {
         </p>
       </Reveal>
 
-      <div className="-mx-6 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+      <div
+        ref={rowRef}
+        className="-mx-6 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] sm:mx-0 sm:gap-8 sm:px-0 [&::-webkit-scrollbar]:hidden"
+      >
         {projects.map((p, i) => (
-          <Reveal key={p.slug} delay={(i % 3) * 100} className="w-[80vw] max-w-[22rem] shrink-0 snap-center sm:w-auto sm:max-w-none">
+          <Reveal key={p.slug} delay={(i % 3) * 100} className="w-[80vw] max-w-[22rem] shrink-0 snap-start sm:w-[calc((100%-2rem)/2)] sm:max-w-none lg:w-[calc((100%-4rem)/3)]">
             <Link to="/portfolio/$slug" params={{ slug: p.slug }} data-cursor="Voir" className="group block">
               <Tilt className="overflow-hidden rounded-2xl border border-border bg-card shadow-lg" max={5}>
                 <div className="flex items-center gap-1.5 border-b border-border px-3 py-2" aria-hidden>
@@ -51,6 +77,35 @@ export function WebShowcase({ projects }: { projects: Project[] }) {
             </Link>
           </Reveal>
         ))}
+      </div>
+
+      <div className="mt-6 flex items-center gap-4">
+        <span className="tracked text-[11px]">
+          {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+        </span>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            disabled={active === 0}
+            aria-label="Site précédent"
+            data-cursor="Précédent"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:bg-secondary disabled:opacity-30"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            disabled={atEnd}
+            aria-label="Site suivant"
+            data-cursor="Suivant"
+            className="btn-gradient flex h-11 w-11 items-center justify-center rounded-full disabled:opacity-40"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+        <span className="h-px flex-1 bg-border" />
       </div>
 
       <Reveal className="mt-12 text-center">

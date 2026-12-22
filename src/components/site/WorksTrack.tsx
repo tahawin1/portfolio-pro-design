@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Tilt } from "@/components/site/Tilt";
@@ -40,6 +41,17 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
     };
   }, [projects.length]);
 
+  /** Scroll the page to the position where project `i` is in front. */
+  const goTo = (i: number) => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const n = projects.length;
+    const clamped = Math.min(n - 1, Math.max(0, i));
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const scrollable = section.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (clamped / Math.max(1, n - 1)) * scrollable + 2, behavior: "smooth" });
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -53,7 +65,7 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
           <h2 className="mt-3 text-3xl leading-tight sm:text-5xl">
             Des marques, des supports,
             <br />
-            des sites livrés.
+            des projets livrés.
           </h2>
         </div>
 
@@ -87,8 +99,29 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
           <span className="tracked text-[11px]">
             {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => goTo(active - 1)}
+              disabled={active === 0}
+              aria-label="Projet précédent"
+              data-cursor="Précédent"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:bg-secondary disabled:opacity-30"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(active + 1)}
+              disabled={active >= projects.length - 1}
+              aria-label="Projet suivant"
+              data-cursor="Suivant"
+              className="btn-gradient flex h-11 w-11 items-center justify-center rounded-full disabled:opacity-40"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
           <span className="h-px flex-1 bg-border" />
-          <span className="tracked hidden text-[11px] opacity-75 sm:block">Défilez pour avancer</span>
         </div>
       </div>
     </section>
