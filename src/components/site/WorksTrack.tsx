@@ -47,7 +47,7 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
       style={{ height: `${Math.max(2, projects.length) * 55 + 60}vh` }}
       aria-label="Réalisations"
     >
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-24 sm:pt-20">
         <div className="px-6 sm:px-12">
           <p className="tracked text-[11px] opacity-75">Réalisations</p>
           <h2 className="mt-3 text-3xl leading-tight sm:text-5xl">

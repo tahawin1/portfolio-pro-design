@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { CaseStudy } from "@/components/site/CaseStudy";
 import { PageShell } from "@/components/site/PageShell";
 import { BRAND, PROJECTS } from "@/lib/site-data";
 
@@ -30,6 +31,14 @@ function ProjectDetail() {
   const project = Route.useLoaderData();
   const index = PROJECTS.findIndex((p) => p.slug === project.slug);
   const next = PROJECTS[(index + 1) % PROJECTS.length] ?? project;
+
+  if (project.story) {
+    return (
+      <PageShell flush>
+        <CaseStudy project={project} story={project.story} next={next} />
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>

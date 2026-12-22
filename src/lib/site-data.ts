@@ -93,8 +93,29 @@ export const SERVICES: Service[] = [
   },
 ];
 
+export type StoryImage = { src: string; alt: string; w: number; h: number; title?: string; caption?: string };
+
+export type ProjectStory = {
+  client: string;
+  sector: string;
+  place: string;
+  services: string[];
+  tagline: string;
+  intro: string[];
+  facts: { value: string; label: string }[];
+  chapters: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    layout: "duo" | "wide" | "trio";
+    images: StoryImage[];
+  }[];
+};
+
 export type Project = {
   slug: string;
+  /** Optional full case study. When present the project page shows the long-form "dossier". */
+  story?: ProjectStory;
   name: string;
   category: ServiceCategory;
   text: string;
@@ -105,6 +126,81 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "volt",
+    name: "VOLT.",
+    category: "Impression",
+    text: "Distributeur de nutrition sportive pour salles de fitness : visuels de campagne et brochure commerciale.",
+    description:
+      "VOLT. est une machine de nutrition de précision pour les salles de sport : des boissons dosées au milligramme, accessibles par abonnement. Un univers visuel électrique (noir, rouge, violet) et un dossier commercial pensés pour convaincre les clubs.",
+    highlights: ["Visuels de campagne", "Brochure commerciale", "Mise en page print", "Mockups de présentation"],
+    cover: "/projects/volt/machine-neon.jpg",
+    gallery: [
+      "/projects/volt/campagne-athlete.jpg",
+      "/projects/volt/machine-violet.jpg",
+      "/projects/volt/brochure-couverture.jpg",
+      "/projects/volt/brochure-depliant.jpg",
+    ],
+    story: {
+      client: "VOLT.",
+      sector: "Fitness & nutrition sportive",
+      place: "Lausanne, Suisse",
+      services: ["Visuels de campagne", "Brochure commerciale", "Mise en page print", "Mockups de présentation"],
+      tagline: "Boostez votre énergie. Révélez votre plein potentiel.",
+      intro: [
+        "Dans les salles de sport, tout a évolué : les machines, les applications, les suivis. Sauf l'hydratation, restée figée dans le passé : trop de sucre, des déchets plastiques, aucune précision.",
+        "VOLT. répond avec un distributeur de nutrition de haute précision, fraîche et dosée au milligramme. Pour les membres, une nutrition qui maximise chaque séance. Pour le club, un centre de profit automatisé.",
+        "Mon travail : donner à cette promesse un univers visuel puissant et un dossier commercial clair, capable de convaincre un gérant de salle en quelques pages.",
+      ],
+      facts: [
+        { value: "4", label: "formules : Strong, Drain, Energy, Ionic" },
+        { value: "64", label: "membres pour atteindre l'équilibre" },
+        { value: "9,90 CHF", label: "abonnement membre par mois" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · L'univers",
+          title: "Une marque électrique, pensée pour la salle.",
+          text: "Noir profond, rouge vif, reflets violets et fruits givrés : l'identité VOLT. se reconnaît au premier regard. La machine devient le héros, sur fond de fumée et de lumière néon, dans un décor de salle de sport.",
+          layout: "duo",
+          images: [
+            { src: "/projects/volt/machine-violet.jpg", alt: "Distributeur VOLT. sur fond violet, entouré de glaçons et de myrtilles", w: 895, h: 1200, title: "La machine", caption: "Fruits rouges, glaçons et fumée violette autour du distributeur." },
+            { src: "/projects/volt/campagne-athlete.jpg", alt: "Athlète à l'effort avec un kettlebell devant l'affiche VOLT.", w: 895, h: 1200, title: "La campagne", caption: "« Boostez votre énergie. Révélez votre plein potentiel. »" },
+          ],
+        },
+        {
+          eyebrow: "02 · En situation",
+          title: "La machine, dans son décor.",
+          text: "Un visuel large pour présenter le distributeur en pleine lumière : écran tactile, façade aux couleurs de la marque et enseigne VOLT. en néon.",
+          layout: "wide",
+          images: [
+            { src: "/projects/volt/machine-neon.jpg", alt: "Distributeur VOLT. devant des logos V lumineux et des fruits en suspension", w: 1280, h: 714, title: "Mise en scène néon" },
+          ],
+        },
+        {
+          eyebrow: "03 · La brochure",
+          title: "Un dossier pour convaincre les clubs.",
+          text: "Couverture sobre, rubans rouges en mouvement et promesse claire : « Redéfinissez l'expérience d'hydratation de vos membres ». À l'intérieur, la machine, les produits et le modèle économique.",
+          layout: "wide",
+          images: [
+            { src: "/projects/volt/brochure-couverture.jpg", alt: "Couverture de la brochure VOLT. en mockup", w: 1280, h: 960, title: "Couverture", caption: "Performance, technologie et santé au cœur de votre club." },
+            { src: "/projects/volt/brochure-depliant.jpg", alt: "Dépliant VOLT. ouvert avec les pages intérieures", w: 1280, h: 852, title: "Le dépliant ouvert", caption: "Présentation de la machine, des produits, des prix et de la rentabilité." },
+          ],
+        },
+        {
+          eyebrow: "04 · Les pages",
+          title: "Histoire, produits, offre.",
+          text: "Trois pages clés, avec la même signature graphique : bandes diagonales rouges, fond sombre, titres francs. Touchez une page pour la lire en grand.",
+          layout: "trio",
+          images: [
+            { src: "/projects/volt/brochure-histoire.jpg", alt: "Page Notre histoire : l'ambition VOLT.", w: 1280, h: 932, title: "Notre histoire", caption: "De Lausanne à la performance : le constat et la mission de VOLT." },
+            { src: "/projects/volt/brochure-produits.jpg", alt: "Page Nos produits VOLT.", w: 1280, h: 916, title: "Nos produits", caption: "Volt Strong, Drain, Energy et Ionic, avec leurs dosages." },
+            { src: "/projects/volt/brochure-offre.jpg", alt: "Page Notre offre VOLT.", w: 1280, h: 916, title: "Notre offre", caption: "Le point d'équilibre à 64 membres et la performance financière." },
+          ],
+        },
+      ],
+    },
+  },
   {
     slug: "amayya",
     name: "Amayya",
