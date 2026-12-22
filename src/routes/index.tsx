@@ -242,7 +242,7 @@ function Index() {
       </section>
 
       {/* Giant outlined ticker */}
-      <Marquee className="border-y border-border py-6" speed={0.7}>
+      <Marquee className="border-y border-border py-6" speed={2.4}>
         {BAND_WORDS.map((w) => (
           <span key={w} className="flex items-center">
             <span className="outline-text font-display px-8 text-5xl tracking-[0.12em] whitespace-nowrap uppercase sm:text-7xl">{w}</span>

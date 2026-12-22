@@ -15,13 +15,16 @@ export function Marquee({ children, speed = 0.6, className = "" }: { children: R
       last = window.scrollY,
       vel = 0,
       dir = 1,
-      raf = 0;
-    const loop = () => {
+      raf = 0,
+      prev = performance.now();
+    const loop = (now: number) => {
+      const k = Math.min(3, (now - prev) / 16.667); // same pace on 60 and 120 Hz screens
+      prev = now;
       const y = window.scrollY;
       vel += (Math.abs(y - last) - vel) * 0.1;
       if (y !== last) dir = y > last ? 1 : -1;
       last = y;
-      if (!reduce) x -= (speed + vel * 0.18) * dir;
+      if (!reduce) x -= (speed + vel * 0.18) * dir * k;
       const half = el.scrollWidth / 2;
       if (half > 0) {
         if (x <= -half) x += half;
