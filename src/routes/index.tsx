@@ -10,6 +10,7 @@ import { SplitText } from "@/components/site/SplitText";
 import { IntroSketch } from "@/components/site/IntroSketch";
 import { PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/site/Reveal";
+import { WebShowcase } from "@/components/site/WebShowcase";
 import { WorksTrack } from "@/components/site/WorksTrack";
 import { BRAND, PROCESS_STEPS, PROJECTS, REFERENCES, SERVICES, STATS } from "@/lib/site-data";
 
@@ -291,6 +292,9 @@ function Index() {
 
       {/* Works: pinned horizontal scroll */}
       <WorksTrack projects={PROJECTS.filter((p) => p.category !== "Site web")} />
+
+      {/* Websites */}
+      <WebShowcase projects={PROJECTS.filter((p) => p.category === "Site web")} />
 
       {/* Client logos */}
       <section className="py-20 sm:py-28">
