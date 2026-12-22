@@ -386,7 +386,7 @@ export const PROJECTS: Project[] = [
     description:
       "Adaptation en français d'étiquettes de produits de soin des gammes Balea et Sundance : gel douche, déodorants, crème solaire, huile capillaire et gel douche Balea Men. Mise en page de chaque étiquette à plat, mentions légales, ingrédients et pictogrammes de recyclage.",
     highlights: ["Étiquettes", "Mentions légales", "Mise en page", "Prêt pour l'impression"],
-    cover: "/projects/balea/very-cherry-etiquette.jpg",
+    cover: "/projects/balea/men-charbon-actif.jpg",
     gallery: [
       "/projects/balea/sundance-etiquette.jpg",
       "/projects/balea/golden-moon-etiquette.jpg",
