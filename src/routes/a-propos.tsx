@@ -5,7 +5,7 @@ import { BRAND, PROJECTS, STATS, VALUES } from "@/lib/site-data";
 
 const DESCRIPTION =
   "MedStudio réunit Mohamed Nassik, infographiste, et Najah Taha, développeur web et ingénieur en cybersécurité, à Casablanca : de l'identité visuelle au site web sécurisé.";
-const PORTRAIT_IMAGE = "https://hdesign.ma/style/images/art/Identit%C3%A9-de-Marque.jpg";
+const PORTRAIT_IMAGE = "/projects/eclats/couverture-2024-verte.jpg";
 
 export const Route = createFileRoute("/a-propos")({
   head: () => {

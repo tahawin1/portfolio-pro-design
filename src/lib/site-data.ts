@@ -47,9 +47,9 @@ export const SERVICES: Service[] = [
     category: "Identité visuelle",
     title: "Identité visuelle",
     short: "Logo, charte graphique et image de marque stratégique, de la conception au suivi.",
-    image: "https://hdesign.ma/style/images/art/Identit%C3%A9-de-Marque.jpg",
+    image: "/projects/ifni/argan-50ml.jpg",
     description:
-      "Une marque forte se reconnaît en un coup d'œil. Je conçois des identités visuelles cohérentes — logo, palette, typographie, ton — qui traduisent votre positionnement et restent lisibles sur tous vos supports, du print au digital.",
+      "Une marque forte se reconnaît en un coup d'œil. Nous concevons des identités visuelles cohérentes — logo, palette, typographie, ton — qui traduisent votre positionnement et restent lisibles sur tous vos supports, du print au digital.",
     features: [
       "Recherche de positionnement et benchmark concurrentiel",
       "Création de logo et déclinaisons (couleur, monochrome, favicon)",
@@ -64,9 +64,9 @@ export const SERVICES: Service[] = [
     category: "Site web",
     title: "Design web & développement",
     short: "Sites vitrines, e-commerce et applications sur mesure : rapides, responsives, référencés.",
-    image: "https://hdesign.ma/style/images/art/Design%20Web.jpg",
+    image: "/projects/web/pressing-zerktouni/maquette.jpg",
     description:
-      "Un site qui charge vite, s'affiche parfaitement sur mobile et donne envie de rester. Je m'occupe de la conception graphique et du développement, pour un site qui vous ressemble et qui convertit vos visiteurs en clients.",
+      "Un site qui charge vite, s'affiche parfaitement sur mobile et donne envie de rester. Nous nous occupons de la conception graphique et du développement, pour un site qui vous ressemble et qui convertit vos visiteurs en clients.",
     features: [
       "Site vitrine, e-commerce ou plateforme sur mesure",
       "Design responsive pensé mobile-first",
@@ -81,7 +81,7 @@ export const SERVICES: Service[] = [
     category: "Impression",
     title: "Print & packaging",
     short: "Affiches, brochures, catalogues, étiquettes et packaging prêts pour l'impression.",
-    image: "https://hdesign.ma/style/images/art/Print%20Design.jpg",
+    image: "/projects/galderma/rollups-duo.jpg",
     description:
       "Du flyer événementiel au packaging de série, chaque support imprimé est préparé avec un fichier propre, aux bonnes normes d'impression, prêt à partir chez votre imprimeur — ou nous nous occupons du suivi de fabrication pour vous.",
     features: [
