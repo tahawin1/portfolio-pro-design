@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { PageShell } from "@/components/site/PageShell";
 import { Input } from "@/components/ui/input";
@@ -94,16 +94,6 @@ function ContactPage() {
               <div>
                 <p className="text-xs opacity-90">Réponse rapide</p>
                 <p className="font-semibold">Écrire sur WhatsApp</p>
-              </div>
-            </a>
-            <a
-              href={`mailto:${BRAND.email}`}
-              className="surface-card flex items-center gap-4 rounded-lg px-5 py-4 transition-colors hover:bg-secondary"
-            >
-              <Mail className="h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <p className="text-xs text-muted-foreground">Email</p>
-                <p className="font-semibold">{BRAND.email}</p>
               </div>
             </a>
             <div className="surface-card flex items-center gap-4 rounded-lg px-5 py-4">

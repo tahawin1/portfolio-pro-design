@@ -10,7 +10,6 @@ export const BRAND = {
   phoneDesign: "+212 675 33 73 18",
   phoneDev: "+212 663 39 40 14",
   whatsapp: "212663394014",
-  email: "contact@hdesign.ma",
 };
 
 export const NAV_LINKS = [
@@ -191,7 +190,7 @@ export const PROJECTS: Project[] = [
           layout: "wide",
           images: [
             { src: "/projects/volt/brochure-couverture.jpg", alt: "Couverture de la brochure VOLT. en mockup", w: 1280, h: 960, title: "Couverture", caption: "Performance, technologie et santé au cœur de votre club." },
-            { src: "/projects/volt/brochure-depliant.jpg", alt: "Dépliant VOLT. ouvert avec les pages intérieures", w: 1280, h: 852, title: "Le dépliant ouvert", caption: "Présentation de la machine, des produits, des prix et de la rentabilité." },
+            { src: "/projects/volt/brochure-depliant.jpg", alt: "Dépliant VOLT. ouvert avec les pages intérieures", w: 1280, h: 796, title: "Le dépliant ouvert", caption: "Présentation de la machine, des produits, des prix et de la rentabilité." },
           ],
         },
         {
@@ -647,70 +646,6 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: "amayya",
-    name: "Amayya",
-    category: "Impression",
-    text: "Boulanger, pâtissier, chocolatier et glacier à Casablanca. Identité, packaging et campagnes print.",
-    description:
-      "Amayya réunit boulangerie, pâtisserie, chocolaterie et glacier sous une même adresse à Casablanca. L'enjeu : une identité gourmande et élégante, déclinée sur un packaging varié et des supports publicitaires cohérents.",
-    highlights: ["Création du logo", "Packaging plateaux & coffrets", "Brochure 3 volets", "Panneau publicitaire"],
-    cover: "https://hdesign.ma/style/images/art/slider%20amaya.jpg",
-    gallery: [
-      "https://hdesign.ma/style/images/art/logo-amaya.jpg",
-      "https://hdesign.ma/style/images/art/packaging-plateaux.jpg",
-      "https://hdesign.ma/style/images/art/brochure-3-volets.jpg",
-      "https://hdesign.ma/style/images/art/panneau-publicitaire-amayya.jpg",
-    ],
-  },
-  {
-    slug: "femme-du-maroc",
-    name: "Femme du Maroc",
-    category: "Identité visuelle",
-    text: "Magazine féminin et organisateur de l'événement Caftan : affiches, habillage et supports digitaux.",
-    description:
-      "Magazine féminin de référence et organisateur de l'événement Caftan, Femme du Maroc avait besoin d'une communication visuelle forte pour son événement phare, cohérente entre affichage, digital et présence sur les réseaux.",
-    highlights: ["Affiche événementielle Caftan", "Habillage réseaux sociaux", "Kiosque & panneau publicitaire"],
-    cover: "https://hdesign.ma/style/images/art/flyer--facebook.jpg",
-    gallery: [
-      "https://hdesign.ma/style/images/art/affiche-entierer-caftan-2013.jpg",
-      "https://hdesign.ma/style/images/art/blog-caftan2016-791x960.jpg",
-      "https://hdesign.ma/style/images/art/FDM.png",
-      "https://hdesign.ma/style/images/art/panneau-publicitaire-kiosque.jpg",
-    ],
-  },
-  {
-    slug: "speak-up",
-    name: "Speak Up",
-    category: "Impression",
-    text: "Centre d'apprentissage de l'anglais : logo, affiches événementielles et panneaux publicitaires.",
-    description:
-      "Centre d'apprentissage de l'anglais pour enfants et adultes. Le besoin : une identité dynamique et rassurante, capable de parler aussi bien aux parents qu'aux plus jeunes élèves, déclinée sur des campagnes d'affichage.",
-    highlights: ["Création du logo", "Affiche A3 événementielle", "Campagne \"Anglais for Kids\""],
-    cover: "https://hdesign.ma/style/images/art/slider%20speak%20up.png",
-    gallery: [
-      "https://hdesign.ma/style/images/art/logo-speakup1.jpg",
-      "https://hdesign.ma/style/images/art/affiche-A3-evenement.jpg",
-      "https://hdesign.ma/style/images/art/affiche-speakup-anglais-for-kids.jpg",
-      "https://hdesign.ma/style/images/art/panneau-publicitaire-anglais-kids.jpg",
-    ],
-  },
-  {
-    slug: "luno-business",
-    name: "Luno Business",
-    category: "Identité visuelle",
-    text: "Import-export de produits alimentaires à Casablanca : identité, carte de visite, catalogue et magazine.",
-    description:
-      "Société d'import-export de produits alimentaires basée à Casablanca. Objectif : une image professionnelle et internationale, du logo jusqu'aux supports commerciaux utilisés face aux partenaires et distributeurs.",
-    highlights: ["Identité de marque", "Carte de visite", "Catalogue produits", "Magazine corporate"],
-    cover: "https://hdesign.ma/style/images/art/page-couverteur.jpg",
-    gallery: [
-      "https://hdesign.ma/style/images/art/logo-luno%20(2).jpg",
-      "https://hdesign.ma/style/images/art/carte-visite.jpg",
-      "https://hdesign.ma/style/images/art/catalogue.jpg",
-      "https://hdesign.ma/style/images/art/creation-magazine.jpg",
-    ],
-  },
-  {
     slug: "pressing-zerktouni",
     name: "Pressing Zerktouni",
     category: "Site web",
@@ -985,66 +920,6 @@ export const PROJECTS: Project[] = [
       ],
     },
   },
-  {
-    slug: "art-glass",
-    name: "Art Glass",
-    category: "Site web",
-    text: "Fabricant de vitrages isolants à Casablanca depuis 2010 : site web et communication publicitaire.",
-    description:
-      "Fabricant de vitrages isolants basé à Casablanca. Le site devait présenter clairement le savoir-faire technique et les gammes de produits, avec une communication publicitaire cohérente en soutien.",
-    highlights: ["Conception du site web", "Communication publicitaire", "Présentation des gammes produits"],
-    cover: "https://hdesign.ma/style/images/art/pub-hdesign-art-glass.jpg",
-    gallery: [
-      "https://hdesign.ma/style/images/art/creation-site-web.jpg",
-      "https://hdesign.ma/style/images/art/site-web-art.jpg",
-    ],
-  },
-  {
-    slug: "goldin",
-    name: "Goldin",
-    category: "Site web",
-    text: "Premier portail de bijouterie, joaillerie et horlogerie au Maroc : plateforme desktop et mobile.",
-    description:
-      "Portail dédié à la bijouterie, la joaillerie et l'horlogerie au Maroc. Un projet de plateforme complet, pensé desktop et mobile, avec une exigence particulière sur la mise en valeur visuelle des produits.",
-    highlights: ["Conception UX/UI", "Développement desktop & mobile", "Mise en valeur des produits"],
-    cover: "https://hdesign.ma/style/images/art/slider-hdesign.jpg",
-    gallery: [
-      "https://hdesign.ma/style/images/art/creation-site-web%20(2).jpg",
-      "https://hdesign.ma/style/images/art/site-web-goldin.jpg",
-      "https://hdesign.ma/style/images/art/site-web-portable-goldin.jpg",
-    ],
-  },
-  {
-    slug: "douceurs-du-maroc",
-    name: "Les Douceurs du Maroc",
-    category: "Impression",
-    text: "Produits du terroir marocain en ligne : étiquettes, affiches et déclinaisons packaging.",
-    description:
-      "Marque de produits du terroir marocain vendus en ligne. Chaque référence (miel, amlou, épices...) a sa propre étiquette, avec une cohérence visuelle d'ensemble qui renforce la reconnaissance de la marque en rayon comme à l'écran.",
-    highlights: ["Étiquettes produits", "Déclinaisons packaging", "Affiche saisonnière (Ftour)"],
-    cover: "https://hdesign.ma/style/images/art/slider-les-etiquette-huile-miel.jpg",
-    gallery: [
-      "https://hdesign.ma/style/images/art/etiquette-amlou.jpg",
-      "https://hdesign.ma/style/images/art/miel-caroubier.jpg",
-      "https://hdesign.ma/style/images/art/etiquette-epices.jpg",
-      "https://hdesign.ma/style/images/art/affiche-ftour.jpg",
-    ],
-  },
-];
-
-export const REFERENCES: [string, string][] = [
-  ["ahlan", "https://hdesign.ma/style/images/art/ahlan-card.jpg"],
-  ["amayya", "https://hdesign.ma/style/images/art/amayya.jpg"],
-  ["Femme du Maroc", "https://hdesign.ma/style/images/art/fdm.jpg"],
-  ["Ghita Chraibi", "https://hdesign.ma/style/images/art/ghita-chraibi.jpg"],
-  ["GPS Fan", "https://hdesign.ma/style/images/art/gps-fan.jpg"],
-  ["Iklil", "https://hdesign.ma/style/images/art/iklil.jpg"],
-  ["Les Douceurs du Maroc", "https://hdesign.ma/style/images/art/les-douceurs-du-maroc.jpg"],
-  ["Les Jardins du Rif", "https://hdesign.ma/style/images/art/les-jardins-du-rif.jpg"],
-  ["Luno Business", "https://hdesign.ma/style/images/art/luno-business.jpg"],
-  ["Olivart Art Gallery", "https://hdesign.ma/style/images/art/olivart-art-gallery.jpg"],
-  ["Opes Cosmetics", "https://hdesign.ma/style/images/art/opes-cosmetics.jpg"],
-  ["SerTV", "https://hdesign.ma/style/images/art/sertv.jpg"],
 ];
 
 export const PROCESS_STEPS = [

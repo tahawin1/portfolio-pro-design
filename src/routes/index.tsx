@@ -12,7 +12,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/site/Reveal";
 import { WebShowcase } from "@/components/site/WebShowcase";
 import { WorksTrack } from "@/components/site/WorksTrack";
-import { BRAND, PROCESS_STEPS, PROJECTS, REFERENCES, SERVICES, STATS } from "@/lib/site-data";
+import { BRAND, PROCESS_STEPS, PROJECTS, SERVICES, STATS } from "@/lib/site-data";
 
 const TITLE = "Infographiste & Développeur web à Casablanca | MedStudio";
 const DESCRIPTION =
@@ -301,14 +301,12 @@ function Index() {
         <Reveal className="px-6 text-center">
           <p className="tracked text-[11px] opacity-75">Ils m'ont fait confiance</p>
         </Reveal>
-        <Marquee className="mt-10" speed={0.5}>
-          {REFERENCES.map(([name, src]) => (
-            <div
-              key={name}
-              className="mx-3 flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-[oklch(0.97_0.015_75)] p-3 opacity-80 grayscale transition duration-500 hover:scale-105 hover:opacity-100 hover:grayscale-0 sm:h-32 sm:w-32"
-            >
-              <img src={src} alt={`Logo ${name}`} loading="lazy" className="max-h-full w-full object-contain" />
-            </div>
+        <Marquee className="mt-10" speed={1.4}>
+          {PROJECTS.map((p) => (
+            <span key={p.slug} className="flex items-center">
+              <span className="font-display px-8 text-2xl tracking-[0.14em] whitespace-nowrap uppercase opacity-80 sm:text-3xl">{p.name}</span>
+              <span aria-hidden className="text-lg opacity-50">✦</span>
+            </span>
           ))}
         </Marquee>
       </section>
