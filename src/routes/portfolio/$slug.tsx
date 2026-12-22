@@ -29,8 +29,9 @@ export const Route = createFileRoute("/portfolio/$slug")({
 
 function ProjectDetail() {
   const project = Route.useLoaderData();
-  const index = PROJECTS.findIndex((p) => p.slug === project.slug);
-  const next = PROJECTS[(index + 1) % PROJECTS.length] ?? project;
+  const group = PROJECTS.filter((p) => (p.category === "Site web") === (project.category === "Site web"));
+  const index = group.findIndex((p) => p.slug === project.slug);
+  const next = group[(index + 1) % group.length] ?? project;
 
   if (project.story) {
     return (

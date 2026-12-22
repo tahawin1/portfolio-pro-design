@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Counter } from "@/components/site/Counter";
@@ -69,7 +69,7 @@ export function CaseStudy({ project, story, next }: { project: Project; story: P
             <ArrowLeft className="h-4 w-4" /> Portfolio
           </Link>
           <p className="fade-up tracked text-[11px] opacity-85" style={delay(0.25)}>
-            Étude de cas · {project.category}
+            {project.url ? "Site web" : `Étude de cas · ${project.category}`}
           </p>
           <h1
             className={`fade-up font-display mt-3 leading-[0.9] tracking-[0.04em] ${
@@ -82,6 +82,21 @@ export function CaseStudy({ project, story, next }: { project: Project; story: P
           <p className="fade-up mt-6 max-w-xl text-lg font-light sm:text-2xl" style={delay(0.7)}>
             {story.tagline}
           </p>
+          {project.url && (
+            <div className="fade-up mt-8" style={delay(0.9)}>
+              <Magnetic>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="Ouvrir"
+                  className="btn-gradient inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-xs font-medium"
+                >
+                  Visiter le site <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </Magnetic>
+            </div>
+          )}
         </div>
       </section>
 

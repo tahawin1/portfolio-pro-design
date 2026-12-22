@@ -290,7 +290,7 @@ function Index() {
       </section>
 
       {/* Works: pinned horizontal scroll */}
-      <WorksTrack projects={PROJECTS} />
+      <WorksTrack projects={PROJECTS.filter((p) => p.category !== "Site web")} />
 
       {/* Client logos */}
       <section className="py-20 sm:py-28">

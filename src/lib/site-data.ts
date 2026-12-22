@@ -125,6 +125,8 @@ export type Project = {
   highlights: string[];
   cover: string;
   gallery: string[];
+  /** Live address of a website project. */
+  url?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -705,6 +707,281 @@ export const PROJECTS: Project[] = [
       "https://hdesign.ma/style/images/art/catalogue.jpg",
       "https://hdesign.ma/style/images/art/creation-magazine.jpg",
     ],
+  },
+  {
+    slug: "pressing-zerktouni",
+    name: "Pressing Zerktouni",
+    category: "Site web",
+    url: "https://www.pressingzerktouni.com",
+    text: "Site vitrine d'un pressing à Casablanca : services, tarifs, promotions et commande en ligne.",
+    description:
+      "Site web d'un pressing du boulevard Mohamed Zerktouni à Casablanca : nettoyage à sec, blanchisserie et livraison à domicile, avec présentation des services, des promotions et d'un parcours de commande simple.",
+    highlights: ["Site vitrine", "Commande en ligne", "Version mobile", "Référencement local"],
+    cover: "/projects/web/pressing-zerktouni/d1.jpg",
+    gallery: [
+      "/projects/web/pressing-zerktouni/maquette.jpg",
+      "/projects/web/pressing-zerktouni/d2.jpg",
+      "/projects/web/pressing-zerktouni/m1.jpg",
+    ],
+    story: {
+      client: "Pressing Zerktouni",
+      sector: "Services de proximité",
+      place: "Casablanca, Maroc",
+      services: ["Design UI/UX", "Développement web", "Version mobile", "Mise en ligne"],
+      tagline: "Un pressing premium, commandé en deux clics.",
+      heading: "Un pressing\nqui se commande\nen deux clics.",
+      intro: [
+        "Le Pressing Zerktouni propose le nettoyage à sec, la blanchisserie, les rideaux, les sacs et les tapis, avec un service express en 6 heures et la livraison à domicile.",
+        "Le site devait rassurer et simplifier : montrer le savoir-faire, afficher les promotions et les prix, et laisser le client commander ou appeler tout de suite, depuis son téléphone.",
+        "Mon travail : la conception de l'interface, le développement du site et sa mise en ligne.",
+      ],
+      facts: [
+        { value: "6h", label: "service express" },
+        { value: "2010", label: "au service du quartier depuis" },
+        { value: "3", label: "étapes pour confier ses vêtements" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Le site",
+          title: "Une vitrine claire, des services visibles.",
+          text: "Une accroche forte, un bouton Commander toujours visible, puis les chiffres clés : depuis 2010, express en 6 heures, ramassage et livraison gratuits. Le site fonctionne en français et en arabe.",
+          layout: "wide",
+          images: [
+            { src: "/projects/web/pressing-zerktouni/maquette.jpg", alt: "Maquette du site Pressing Zerktouni sur ordinateur et sur mobile", w: 1600, h: 1000, title: "Ordinateur et mobile", caption: "Le site s'adapte à tous les écrans." },
+          ],
+        },
+        {
+          eyebrow: "02 · Les pages",
+          title: "Promotions, services et parcours.",
+          text: "Les promotions affichées sous forme de bannières, la liste des services pour chaque type de textile, puis trois étapes simples : choisir ses articles, on vient les chercher, on les livre.",
+          layout: "duo",
+          images: [
+            { src: "/projects/web/pressing-zerktouni/d2.jpg", alt: "Section promotions et services du site Pressing Zerktouni", w: 1440, h: 900, title: "Promotions et services", caption: "Bannières de promotions, services par type de textile." },
+            { src: "/projects/web/pressing-zerktouni/d3.jpg", alt: "Section trois étapes simples du site Pressing Zerktouni", w: 1440, h: 900, title: "Trois étapes simples", caption: "Le parcours de commande expliqué en trois étapes." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "hotel-ryad",
+    name: "Hôtel Ryad",
+    category: "Site web",
+    url: "https://www.hotelryad.ma",
+    text: "Site d'un hôtel 3 étoiles à Nador : chambres, galerie, restaurant, visite vidéo et réservation, en français et en arabe.",
+    description:
+      "Site web de l'Hôtel Ryad, hôtel trois étoiles à Nador : présentation de l'hôtel, trois types de chambres, galerie photo, visite en vidéo, restaurant et services, localisation et réservation. Disponible en français et en arabe.",
+    highlights: ["Site d'hôtel", "Bilingue FR · AR", "Réservation", "Galerie & vidéo"],
+    cover: "/projects/web/hotel-ryad/d1.jpg",
+    gallery: [
+      "/projects/web/hotel-ryad/maquette.jpg",
+      "/projects/web/hotel-ryad/d2.jpg",
+      "/projects/web/hotel-ryad/m1.jpg",
+    ],
+    story: {
+      client: "Hôtel Ryad",
+      sector: "Hôtellerie",
+      place: "Nador, Maroc",
+      services: ["Design UI/UX", "Développement web", "Version mobile", "Mise en ligne"],
+      tagline: "L'art de recevoir, à la marocaine.",
+      heading: "L'art de recevoir,\nà la marocaine.",
+      intro: [
+        "L'Hôtel Ryad, à Nador, accueille ses clients dans un cadre chaleureux, avec un restaurant panoramique. Son site devait donner envie de réserver : de belles photos, des chambres bien présentées, une ambiance.",
+        "Une identité chaude, ivoire et or, des titres en serif élégant, et un bouton Réserver toujours accessible. Le site se lit aussi en arabe, avec un bouton de bascule dans l'en-tête.",
+        "Mon travail : la conception de l'interface, le développement du site et sa mise en ligne.",
+      ],
+      facts: [
+        { value: "3★", label: "hôtel classé, à Nador" },
+        { value: "3", label: "types de chambres : simple, double, suite" },
+        { value: "2", label: "langues : français et arabe" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Le site",
+          title: "Un accueil qui donne envie.",
+          text: "Une grande photo de l'hôtel, un message d'accueil, deux boutons : Nos chambres et Nous contacter. La navigation en pilule garde le bouton Réserver sous la main, et le site existe en version arabe.",
+          layout: "wide",
+          images: [
+            { src: "/projects/web/hotel-ryad/maquette.jpg", alt: "Maquette du site Hôtel Ryad sur ordinateur et sur mobile", w: 1600, h: 1000, title: "Ordinateur et mobile", caption: "Le site s'adapte à tous les écrans." },
+          ],
+        },
+        {
+          eyebrow: "02 · Les pages",
+          title: "Chambres, galerie, restaurant.",
+          text: "Trois cartes de chambres avec leurs équipements et un bouton Réserver, une galerie photo, une visite en vidéo, puis les espaces de restauration et la page pour trouver l'hôtel.",
+          layout: "duo",
+          images: [
+            { src: "/projects/web/hotel-ryad/d2.jpg", alt: "Section chambres du site Hôtel Ryad", w: 1440, h: 900, title: "Les chambres", caption: "Chambre simple, double et suite, avec équipements." },
+            { src: "/projects/web/hotel-ryad/d3.jpg", alt: "Section galerie du site Hôtel Ryad", w: 1440, h: 900, title: "La galerie", caption: "Photos des chambres et des espaces." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "zuoss-shop",
+    name: "Zuoss Shop",
+    category: "Site web",
+    url: "https://www.zuoss.shop",
+    text: "Boutique en ligne de jeux numériques et comptes gaming pour le Maroc : Steam, PlayStation, Xbox.",
+    description:
+      "Boutique en ligne de jeux numériques : comptes de jeux, clés d'activation et cartes cadeaux pour Steam, PlayStation et Xbox, avec prix en dirhams, livraison instantanée, espace client et recherche.",
+    highlights: ["Boutique en ligne", "Catalogue produits", "Mode sombre", "Version mobile"],
+    cover: "/projects/web/zuoss-shop/d1.jpg",
+    gallery: [
+      "/projects/web/zuoss-shop/maquette.jpg",
+      "/projects/web/zuoss-shop/d2.jpg",
+      "/projects/web/zuoss-shop/m1.jpg",
+    ],
+    story: {
+      client: "Zuoss Shop",
+      sector: "E-commerce gaming",
+      place: "Maroc",
+      services: ["Design UI/UX", "Développement web", "Version mobile", "Mise en ligne"],
+      tagline: "Du jeu en un clic, livré tout de suite.",
+      heading: "Une boutique\nfaite pour\nles joueurs.",
+      intro: [
+        "Zuoss Shop vend des comptes de jeux, des clés d'activation et des cartes cadeaux pour Steam, PlayStation et Xbox, avec des prix en dirhams et une livraison instantanée.",
+        "L'interface adopte les codes du jeu vidéo : mode sombre, néons cyan et violet, grandes jaquettes, bandeau d'offres. Des sections Tendances et Meilleures ventes mettent en avant les produits qui se vendent.",
+        "Mon travail : la conception de l'interface, le développement de la boutique et sa mise en ligne.",
+      ],
+      facts: [
+        { value: "3", label: "plateformes : Steam, PlayStation, Xbox" },
+        { value: "24/7", label: "support client" },
+        { value: "4", label: "rubriques : accueil, catalogue, comptes, cartes cadeaux" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Le site",
+          title: "Un univers gaming, un catalogue clair.",
+          text: "Un bandeau d'offre à la une avec bouton d'achat et prix barré, puis trois arguments rassurants : livraison instantanée, paiement sécurisé, support 24/7. Barre de recherche et espace connexion dans l'en-tête.",
+          layout: "wide",
+          images: [
+            { src: "/projects/web/zuoss-shop/maquette.jpg", alt: "Maquette du site Zuoss Shop sur ordinateur et sur mobile", w: 1600, h: 1000, title: "Ordinateur et mobile", caption: "Le site s'adapte à tous les écrans." },
+          ],
+        },
+        {
+          eyebrow: "02 · Les pages",
+          title: "Tendances et meilleures ventes.",
+          text: "Des fiches produits avec jaquette, plateforme, note, réduction et prix, rangées en grilles Tendances et Meilleures ventes, puis une invitation à rejoindre la boutique.",
+          layout: "duo",
+          images: [
+            { src: "/projects/web/zuoss-shop/d2.jpg", alt: "Section tendances du site Zuoss Shop", w: 1440, h: 900, title: "Tendances", caption: "Jaquettes, plateformes, notes et prix en dirhams." },
+            { src: "/projects/web/zuoss-shop/d3.jpg", alt: "Section meilleures ventes du site Zuoss Shop", w: 1440, h: 900, title: "Meilleures ventes", caption: "Les produits les plus achetés, bien visibles." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "neuralpulse",
+    name: "NeuralPulse",
+    category: "Site web",
+    url: "https://www.qae100.com",
+    text: "Blog premium sur l'IA et la robotique, bilingue anglais-français, en mode sombre.",
+    description:
+      "Blog éditorial sur l'intelligence artificielle, la robotique, le machine learning, la vision par ordinateur et l'industrie 4.0. Design sombre et premium, bilingue anglais et français, avec articles à la une, domaines et newsletter hebdomadaire.",
+    highlights: ["Blog éditorial", "Bilingue EN · FR", "Mode sombre", "Newsletter"],
+    cover: "/projects/web/neuralpulse/d1.jpg",
+    gallery: [
+      "/projects/web/neuralpulse/maquette.jpg",
+      "/projects/web/neuralpulse/d2.jpg",
+      "/projects/web/neuralpulse/m1.jpg",
+    ],
+    story: {
+      client: "NeuralPulse",
+      sector: "Média & technologie",
+      place: "International",
+      services: ["Design UI/UX", "Développement web", "Version mobile", "Mise en ligne"],
+      tagline: "Le signal, pas le bruit.",
+      heading: "Le pouls\nde l'IA\net de la robotique.",
+      intro: [
+        "NeuralPulse est un blog qui suit l'intelligence artificielle, la robotique, le machine learning, la vision par ordinateur, le traitement du langage et l'industrie 4.0, en anglais et en français.",
+        "Le design joue la carte du high-tech : fond noir, dégradés cyan et violet, titre animé, grandes images d'articles. La page d'accueil guide le lecteur : article à la une, domaines, newsletter.",
+        "Mon travail : la conception de l'interface, le développement du blog et sa mise en ligne.",
+      ],
+      facts: [
+        { value: "2", label: "langues : anglais et français" },
+        { value: "6", label: "domaines : robotique, IA, ML, vision, NLP, industrie 4.0" },
+        { value: "1", label: "newsletter hebdomadaire" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Le site",
+          title: "Un blog qui a de la présence.",
+          text: "Un titre animé qui annonce le ton, deux boutons (lire le dernier article, explorer les thèmes), un visuel de robot et un menu simple avec bascule de langue.",
+          layout: "wide",
+          images: [
+            { src: "/projects/web/neuralpulse/maquette.jpg", alt: "Maquette du site NeuralPulse sur ordinateur et sur mobile", w: 1600, h: 1000, title: "Ordinateur et mobile", caption: "Le site s'adapte à tous les écrans." },
+          ],
+        },
+        {
+          eyebrow: "02 · Les pages",
+          title: "Articles à la une et domaines.",
+          text: "Des cartes d'articles avec catégorie, date, temps de lecture et auteur, puis les six domaines couverts, chacun avec son pictogramme, avant l'inscription à la lettre hebdomadaire.",
+          layout: "duo",
+          images: [
+            { src: "/projects/web/neuralpulse/d2.jpg", alt: "Section articles à la une du site NeuralPulse", w: 1440, h: 900, title: "Articles à la une", caption: "Cartes d'articles : catégorie, date, lecture." },
+            { src: "/projects/web/neuralpulse/d3.jpg", alt: "Section domaines du site NeuralPulse", w: 1440, h: 900, title: "Domaines couverts", caption: "Six thèmes, six pictogrammes." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "taj-auto-accessoire",
+    name: "Taj Auto Accessoire",
+    category: "Site web",
+    url: "https://www.tajautoaccessoire.com",
+    text: "Boutique d'accessoires automobiles à Casablanca : housses, tapis, cache-volants, promotions et nouveautés.",
+    description:
+      "Boutique en ligne d'accessoires automobiles premium à Casablanca : éclairage, intérieur, extérieur et performance. Catalogue par catégories, promotions, nouveautés, sélection saisonnière, favoris et panier.",
+    highlights: ["Boutique en ligne", "Catalogue", "Promotions", "Version mobile"],
+    cover: "/projects/web/taj-auto-accessoire/d1.jpg",
+    gallery: [
+      "/projects/web/taj-auto-accessoire/maquette.jpg",
+      "/projects/web/taj-auto-accessoire/d2.jpg",
+      "/projects/web/taj-auto-accessoire/m1.jpg",
+    ],
+    story: {
+      client: "Taj Auto Accessoire",
+      sector: "E-commerce automobile",
+      place: "Casablanca, Maroc",
+      services: ["Design UI/UX", "Développement web", "Version mobile", "Mise en ligne"],
+      tagline: "Accessoires auto premium, performance et style.",
+      heading: "Le style\net la performance,\nen boutique.",
+      intro: [
+        "Taj Auto Accessoire est un spécialiste casablancais des accessoires automobiles : housses, tapis sur mesure, cache-volants, éclairage et produits d'entretien.",
+        "Le site devait faire ressortir les produits : fond noir, accent orange, titre fort, avec des collections en cartes, des promotions et des nouveautés. Favoris, panier et page de localisation complètent le parcours.",
+        "Mon travail : la conception de l'interface, le développement de la boutique et sa mise en ligne.",
+      ],
+      facts: [
+        { value: "3", label: "collections : housses, tapis, cache-volants" },
+        { value: "4", label: "rubriques : accueil, catalogue, contact, localisation" },
+        { value: "5", label: "sections d'accueil : collections, catégories, promotions, nouveautés, saison" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Le site",
+          title: "Noir et orange, des produits au premier plan.",
+          text: "Une accroche en grandes lettres, deux boutons (Voir le catalogue, Promotions) et trois arguments : livraison rapide, qualité garantie, prix compétitifs.",
+          layout: "wide",
+          images: [
+            { src: "/projects/web/taj-auto-accessoire/maquette.jpg", alt: "Maquette du site Taj Auto Accessoire sur ordinateur et sur mobile", w: 1600, h: 1000, title: "Ordinateur et mobile", caption: "Le site s'adapte à tous les écrans." },
+          ],
+        },
+        {
+          eyebrow: "02 · Les pages",
+          title: "Des collections qui se parcourent.",
+          text: "Les collections Housses auto, Tapis auto et Cache-volants en cartes colorées, avec un bouton Découvrir, puis les catégories, promotions et nouveautés.",
+          layout: "duo",
+          images: [
+            { src: "/projects/web/taj-auto-accessoire/d1.jpg", alt: "Page d'accueil du site Taj Auto Accessoire", w: 1440, h: 900, title: "Accueil", caption: "Accroche, boutons et arguments de confiance." },
+            { src: "/projects/web/taj-auto-accessoire/d2.jpg", alt: "Section collections du site Taj Auto Accessoire", w: 1440, h: 900, title: "Nos collections", caption: "Housses, tapis et cache-volants en cartes." },
+          ],
+        },
+      ],
+    },
   },
   {
     slug: "art-glass",
