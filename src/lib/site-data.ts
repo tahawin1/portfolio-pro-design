@@ -460,6 +460,125 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "aqua-fun-club",
+    name: "Aqua Fun Club",
+    category: "Impression",
+    text: "Plaquette d'hôtel et flyers de séjour à Marrakech pour Davisol Travel.",
+    description:
+      "Documents de communication touristique pour l'hôtel Aqua Fun Club Marrakech et l'agence Davisol Travel : une plaquette de présentation de l'hôtel et deux flyers d'offre de séjour, en version jour et en version nuit.",
+    highlights: ["Plaquette", "Flyers", "Tourisme", "Prêt pour l'impression"],
+    cover: "/projects/aqua/piscine-nuit.jpg",
+    gallery: [
+      "/projects/aqua/plaquette-hotel.jpg",
+      "/projects/aqua/offre-pessah-journee.jpg",
+      "/projects/aqua/offre-pessah-nuit.jpg",
+    ],
+    story: {
+      client: "Davisol Travel · Aqua Fun Club",
+      sector: "Tourisme & hôtellerie",
+      place: "Marrakech, Maroc",
+      services: ["Plaquette d'hôtel", "Flyers promotionnels", "Mise en page", "Fichiers prêts à imprimer"],
+      tagline: "Donner envie de partir, en une page.",
+      heading: "Une page\npour donner envie.",
+      intro: [
+        "Aqua Fun Club Marrakech est un hôtel-club bâti sur 5 hectares, avec 17 piscines, le plus grand parc aquatique de la ville, un spa, un club enfants et une vue sur l'Atlas. Davisol Travel en propose des séjours depuis l'étranger.",
+        "Un document touristique doit faire rêver d'un coup d'œil : de belles photos, un prix d'appel bien visible, des dates claires, et les contacts de réservation pour chaque pays.",
+        "Mon travail : la mise en page de la plaquette de l'hôtel et des flyers d'offre, jour et nuit, prêts pour l'impression et le partage en ligne.",
+      ],
+      facts: [
+        { value: "3", label: "documents : une plaquette et deux flyers" },
+        { value: "17", label: "piscines à mettre en avant" },
+        { value: "5 ha", label: "de parc aquatique" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · La plaquette",
+          title: "Présenter l'hôtel.",
+          text: "Un fond bleu en diagonale, des photos découpées en losanges (piscine de nuit, chambre, toboggans), le logo au centre et un texte de présentation. En bas : spa, activités, kid's club et les contacts par pays.",
+          layout: "wide",
+          images: [
+            { src: "/projects/aqua/plaquette-hotel.jpg", alt: "Plaquette de l'hôtel Aqua Fun Club Marrakech avec photos en losanges", w: 903, h: 1280, title: "Plaquette Aqua Fun Club", caption: "Photos en losanges, logo central, infos et réservations." },
+          ],
+        },
+        {
+          eyebrow: "02 · Les offres",
+          title: "Un séjour, deux ambiances.",
+          text: "Deux flyers pour un même séjour : l'un en plein jour, avec les bâtiments ocre et la piscine ; l'autre de nuit, avec la façade illuminée, en or sur fond sombre. Chacun porte le prix d'appel, les dates, six photos et les contacts de réservation.",
+          layout: "duo",
+          images: [
+            { src: "/projects/aqua/offre-pessah-journee.jpg", alt: "Flyer Davisol Travel, offre de séjour à Marrakech, version de jour", w: 907, h: 1280, title: "Flyer, version jour", caption: "Piscine et bâtiments ocre, bandeau doré." },
+            { src: "/projects/aqua/offre-pessah-nuit.jpg", alt: "Flyer Davisol Travel, offre de séjour à Marrakech, version de nuit", w: 907, h: 1280, title: "Flyer, version nuit", caption: "Façade illuminée, or sur fond sombre." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "galderma",
+    name: "Galderma",
+    category: "Impression",
+    text: "Roll-ups, présentation médicale et visuels produits pour un laboratoire de dermatologie.",
+    description:
+      "Supports de communication pour le laboratoire de dermatologie Galderma : roll-ups de la campagne 2026 Ensemble vers l'excellence, diapositive de présentation Epiduo et Tetralysal, et visuels de produits (Locéryl, dermocorticoïdes).",
+    highlights: ["Roll-ups", "Présentations", "Visuels produits", "Santé"],
+    cover: "/projects/galderma/rollup-sommet.jpg",
+    gallery: [
+      "/projects/galderma/rollups-duo.jpg",
+      "/projects/galderma/diapo-epiduo-tetralysal.jpg",
+      "/projects/galderma/loceryl.jpg",
+    ],
+    story: {
+      client: "Galderma",
+      sector: "Santé & dermatologie",
+      place: "Casablanca, Maroc",
+      services: ["Roll-ups", "Présentations", "Visuels produits", "Fichiers prêts à imprimer"],
+      tagline: "Une communication claire pour un univers médical.",
+      heading: "Clarté,\nrigueur, confiance.",
+      intro: [
+        "Dans la santé, une mise en page doit être lisible et rassurante : les mentions, dosages et conseils d'utilisation passent avant l'effet. Ce dossier réunit des supports réalisés pour Galderma, laboratoire de dermatologie.",
+        "Au programme : deux propositions de roll-ups pour la campagne interne 2026 Ensemble vers l'excellence, une diapositive de présentation pour deux traitements de l'acné, et des visuels de gammes.",
+        "Mon travail : la conception graphique de ces supports, en respectant les packagings et les codes couleur de chaque produit.",
+      ],
+      facts: [
+        { value: "3", label: "valeurs : cohésion, collaboration, excellence" },
+        { value: "2026", label: "campagne Ensemble vers l'excellence" },
+        { value: "6", label: "visuels dans ce dossier" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Roll-ups 2026",
+          title: "Ensemble vers l'excellence.",
+          text: "Trois valeurs, cohésion, collaboration, excellence, portées par un parcours graphique : bleu clair et pictogrammes sur un premier roll-up, cordée au coucher du soleil sur un second, avec mise en situation en salle.",
+          layout: "duo",
+          images: [
+            { src: "/projects/galderma/rollups-duo.jpg", alt: "Deux roll-ups Galderma 2026 Ensemble vers l'excellence en mockup", w: 1040, h: 768, title: "Deux roll-ups", caption: "Version bleu clair et version photo médicale." },
+            { src: "/projects/galderma/rollup-sommet.jpg", alt: "Roll-up Galderma 2026 avec cordée de randonneurs au coucher du soleil", w: 1280, h: 852, title: "Roll-up cordée", caption: "Une cordée au sommet, 2026 en bandeau bleu." },
+          ],
+        },
+        {
+          eyebrow: "02 · Présentation",
+          title: "Deux traitements, un message.",
+          text: "Une diapositive pour présenter l'association Epiduo gel et Tetralysal dans l'acné modérée à sévère : posologie, durée de traitement et mode d'application, avec les boîtes produits de chaque côté.",
+          layout: "wide",
+          images: [
+            { src: "/projects/galderma/diapo-epiduo-tetralysal.jpg", alt: "Diapositive Epiduo gel et Tetralysal, l'association qui fait la différence", w: 1280, h: 959, title: "Epiduo & Tetralysal", caption: "Diapositive de présentation, posologie et application." },
+          ],
+        },
+        {
+          eyebrow: "03 · Visuels produits",
+          title: "Les gammes en images.",
+          text: "Locéryl en packshot, les dermocorticoïdes Efficort et Hydracort en éventail sous le titre La précision en dermocorticoïde, et un visuel avant-après sur la peau acnéique.",
+          layout: "trio",
+          images: [
+            { src: "/projects/galderma/loceryl.jpg", alt: "Boîte et flacon de vernis à ongles médicamenteux Locéryl", w: 1280, h: 555, title: "Locéryl", caption: "Packshot, boîte et flacon." },
+            { src: "/projects/galderma/dermocorticoides.jpg", alt: "Boîtes Efficort Lipophile, Efficort Hydrophile et Hydracort", w: 1183, h: 877, title: "Dermocorticoïdes", caption: "La précision en dermocorticoïde." },
+            { src: "/projects/galderma/visuel-acne.jpg", alt: "Portrait en double exposition, peau acnéique et peau nette", w: 539, h: 463, title: "Peau acnéique", caption: "Visuel de campagne, double exposition." },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "amayya",
     name: "Amayya",
     category: "Impression",

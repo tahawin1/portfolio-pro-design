@@ -73,7 +73,7 @@ export function CaseStudy({ project, story, next }: { project: Project; story: P
           </p>
           <h1
             className={`fade-up font-display mt-3 leading-[0.9] tracking-[0.04em] ${
-              project.name.length > 8 ? "text-[13vw] sm:text-[9rem]" : "text-[26vw] sm:text-[16rem]"
+              project.name.length > 7 ? "text-[13vw] sm:text-[9rem]" : "text-[26vw] sm:text-[16rem]"
             }`}
             style={delay(0.4)}
           >
