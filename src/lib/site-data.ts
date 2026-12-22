@@ -291,6 +291,94 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "luno-food-industry",
+    name: "Luno Food Industry",
+    category: "Impression",
+    text: "Packagings alimentaires pour quatre marques : pâte à tartiner, pâtes, maïs doux et filets de maquereaux.",
+    description:
+      "Luno Food Industry met sur le marché des produits alimentaires du quotidien. Ce dossier réunit les packagings de quatre marques : Nelka, Bolzano, Del Marco et Rinco. Étiquettes, sachets et boîtes déclinés en plusieurs directions, bilingues français-arabe, avec les fichiers prêts pour l'impression.",
+    highlights: ["Packaging", "Étiquettes bilingues", "Mockups", "Fichiers prêts à imprimer"],
+    cover: "/projects/luno/bolzano-rouge-script.jpg",
+    gallery: [
+      "/projects/luno/nelka-pot-brun.jpg",
+      "/projects/luno/bolzano-vert.jpg",
+      "/projects/luno/delmarco-lido.jpg",
+      "/projects/luno/rinco-boite.jpg",
+    ],
+    story: {
+      client: "Luno Food Industry",
+      sector: "Agroalimentaire",
+      place: "Casablanca, Maroc",
+      services: ["Packaging", "Étiquettes bilingues", "Mockups de présentation", "Fichiers prêts à imprimer"],
+      tagline: "Quatre marques, des emballages qui se reconnaissent en rayon.",
+      heading: "Quatre marques,\nun même rayon.",
+      intro: [
+        "Luno Food Industry, à Casablanca, met sur le marché des produits alimentaires du quotidien. Ce dossier réunit les packagings de quatre marques : Nelka (pâte à tartiner), Bolzano (pâtes), Del Marco (maïs doux) et Rinco (filets de maquereaux).",
+        "Un emballage alimentaire doit séduire en rayon, mais aussi tout dire : ingrédients, valeurs nutritionnelles, conservation, code-barres et autorisation sanitaire, en français et en arabe, sans étouffer le design.",
+        "Mon travail : concevoir les étiquettes, sachets et boîtes, proposer plusieurs directions par marque, puis préparer les fichiers pour l'imprimeur.",
+      ],
+      facts: [
+        { value: "4", label: "marques : Nelka, Bolzano, Del Marco, Rinco" },
+        { value: "5", label: "directions graphiques pour le sachet Bolzano" },
+        { value: "3", label: "formats de pot Nelka : 350, 500 et 700 g" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Nelka",
+          title: "Une pâte à tartiner noisette & cacao.",
+          text: "Un logotype rond et gourmand, jaune et rouge sur fond blanc, puis un habillage bicolore brun et blanc pour le pot de 700 g. Les pots sont présentés en mockup, avec l'étiquette à plat juste en dessous.",
+          layout: "wide",
+          images: [
+            { src: "/projects/luno/nelka-pot-blanc.jpg", alt: "Pot de pâte à tartiner Nelka 500 g avec étiquette blanche et étiquette à plat", w: 1280, h: 1228, title: "Nelka 500 g", caption: "Étiquette blanche, logotype jaune et rouge." },
+            { src: "/projects/luno/nelka-pot-brun.jpg", alt: "Pot Nelka 700 g avec étiquette brune et blanche et étiquette à plat", w: 1280, h: 1031, title: "Nelka 700 g", caption: "Habillage brun et blanc, étiquette déroulée en dessous." },
+          ],
+        },
+        {
+          eyebrow: "02 · Bolzano Pasta",
+          title: "Cinq sachets pour une même marque.",
+          text: "Rouge vif avec cartouche ovale, écusson vert aux couleurs de l'Italie, fond vert aux formes de pâtes, ou bleu éclatant : chaque direction garde la fenêtre transparente sur les pâtes et la mention 100 % semoule de blé dur, en 400 g. Touchez un sachet pour l'agrandir.",
+          layout: "trio",
+          images: [
+            { src: "/projects/luno/bolzano-rouge-script.jpg", alt: "Sachets de pâtes Bolzano rouges avec logo ovale en écriture manuscrite", w: 1280, h: 960, title: "Rouge, logo ovale", caption: "Cartouche ovale, fenêtre sur les fusilli." },
+            { src: "/projects/luno/bolzano-rouge-ecusson.jpg", alt: "Sachets de pâtes Bolzano rouges avec écusson vert", w: 1280, h: 960, title: "Rouge, écusson", caption: "Écusson vert et rubans aux couleurs italiennes." },
+            { src: "/projects/luno/bolzano-rouge-ovale.jpg", alt: "Sachets de pâtes Bolzano rouges, cartouche ovale en capitales", w: 1280, h: 960, title: "Rouge, capitales", caption: "Logotype en capitales, bandeau Qualité supérieure." },
+            { src: "/projects/luno/bolzano-vert.jpg", alt: "Sachets de pâtes Bolzano verts avec formes de pâtes", w: 1280, h: 960, title: "Vert", caption: "Fond vert profond semé de formes de pâtes." },
+            { src: "/projects/luno/bolzano-bleu.jpg", alt: "Sachets de pâtes Bolzano bleus avec formes de pâtes", w: 1280, h: 960, title: "Bleu", caption: "Fond bleu et médaillon central, étiquette Qualité supérieure." },
+          ],
+        },
+        {
+          eyebrow: "03 · Del Marco",
+          title: "Du maïs doux, du soleil sur la boîte.",
+          text: "Deux directions pour les boîtes de maïs doux en grains : un ciel d'été avec épis et grains en suspension, ou un décor de cuisine avec cuillère en bois et nappe à carreaux, sous un cartouche vert Lido Del Marco.",
+          layout: "wide",
+          images: [
+            { src: "/projects/luno/delmarco-ciel.jpg", alt: "Boîtes de maïs doux Del Marco, étiquette à plat et mockups, fond ciel et épis", w: 1280, h: 896, title: "Ciel & épis", caption: "Épis de maïs, boîte en abyme et grains en suspension." },
+            { src: "/projects/luno/delmarco-lido.jpg", alt: "Boîtes de maïs doux Lido Del Marco, étiquette à plat et mockups, fond nappe à carreaux", w: 1280, h: 896, title: "Lido Del Marco", caption: "Cartouche vert, cuillère en bois et nappe à carreaux." },
+          ],
+        },
+        {
+          eyebrow: "04 · Rinco",
+          title: "Des filets de maquereaux, de la mer à la boîte.",
+          text: "Pour la boîte en carton de 125 g, la mer et le vert profond racontent l'origine du produit : mention riche en oméga 3, ouverture facile, textes bilingues français-arabe, et le plan de découpe complet.",
+          layout: "wide",
+          images: [
+            { src: "/projects/luno/rinco-boite.jpg", alt: "Plan de découpe de la boîte Rinco, filets de maquereaux à l'huile végétale", w: 1280, h: 1215, title: "Boîte Rinco", caption: "Filets de maquereaux, huile végétale, 125 g." },
+          ],
+        },
+        {
+          eyebrow: "05 · Les fichiers",
+          title: "Prêts pour l'imprimeur.",
+          text: "Chaque emballage existe aussi en plan technique, avec cotes, repères de coupe et zones de texte réglementaires. Ces fichiers partent tels quels chez l'imprimeur.",
+          layout: "wide",
+          images: [
+            { src: "/projects/luno/bolzano-plan.jpg", alt: "Plan technique du sachet Bolzano, 33,5 par 26 cm", w: 1280, h: 991, title: "Sachet Bolzano", caption: "Plan à plat, 33,5 × 26 cm." },
+            { src: "/projects/luno/nelka-plan.jpg", alt: "Plans techniques des étiquettes Nelka 700 g et 350 g", w: 1280, h: 627, title: "Étiquettes Nelka", caption: "Étiquettes 700 g et 350 g, avec cotes." },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "amayya",
     name: "Amayya",
     category: "Impression",
