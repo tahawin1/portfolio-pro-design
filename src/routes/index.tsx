@@ -14,7 +14,7 @@ import { WebShowcase } from "@/components/site/WebShowcase";
 import { WorksTrack } from "@/components/site/WorksTrack";
 import { BRAND, PROCESS_STEPS, PROJECTS, REFERENCES, SERVICES, STATS } from "@/lib/site-data";
 
-const TITLE = "Infographiste & Développeur Freelance à Casablanca | Med Design Studio";
+const TITLE = "Infographiste & Développeur Freelance à Casablanca | MedStudio";
 const DESCRIPTION =
   "Mohamed Nassik, infographiste, webdesigner et développeur freelance à Casablanca depuis 10 ans : identité visuelle, print, sites web sur mesure.";
 const BAND_IMAGE = "https://hdesign.ma/style/images/art/freelance_maroc.jpg";
@@ -67,13 +67,13 @@ function ParallaxBand({ src, alt, children }: { src: string; alt: string; childr
   }, []);
 
   return (
-    <div ref={wrap} className="relative h-[85vh] min-h-[480px] overflow-hidden">
+    <div ref={wrap} className="on-photo relative h-[85vh] min-h-[480px] overflow-hidden">
       <img ref={img} src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[30%_88%] will-change-transform" />
-      <div aria-hidden className="absolute inset-0 bg-[oklch(0.5_0.085_50)] opacity-70 mix-blend-multiply" />
+      <div aria-hidden className="absolute inset-0 bg-[oklch(0.3_0.06_205)] opacity-55" />
       <div
         aria-hidden
         className="absolute inset-0"
-        style={{ background: "linear-gradient(to bottom, var(--background) 0%, transparent 22%, transparent 55%, var(--background) 100%)" }}
+        style={{ background: "linear-gradient(to bottom, var(--background) 0%, transparent 20%, transparent 40%, oklch(0.2 0.045 205 / 0.85) 100%)" }}
       />
       <div className="absolute inset-x-0 bottom-0 px-6 pb-14 sm:px-12">{children}</div>
     </div>
@@ -187,7 +187,7 @@ function Index() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(520px circle at var(--mx,50%) var(--my,35%), oklch(0.85 0.09 65 / 0.28), transparent 65%)",
+              "radial-gradient(520px circle at var(--mx,50%) var(--my,35%), oklch(0.98 0.04 190 / 0.5), transparent 65%)",
           }}
         />
         <div key={introKey} className="relative w-full">

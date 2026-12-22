@@ -33,7 +33,7 @@ export function IntroSketch() {
     <svg
       viewBox="0 0 720 520"
       role="img"
-      aria-label="Croquis d'un atelier : un écran de code et une courbe vectorielle sous l'enseigne Med Design Studio"
+      aria-label="Croquis d'un atelier : un écran de code et une courbe vectorielle sous l'enseigne MedStudio"
       className="sketch mx-auto w-full max-w-[720px] text-foreground"
       fill="none"
       stroke="currentColor"
@@ -43,8 +43,8 @@ export function IntroSketch() {
     >
       <defs>
         <radialGradient id="warm" cx="50%" cy="50%" r="60%">
-          <stop offset="0%" stopColor="oklch(0.9 0.08 65)" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="oklch(0.9 0.08 65)" stopOpacity="0" />
+          <stop offset="0%" stopColor="oklch(0.97 0.04 190)" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="oklch(0.97 0.04 190)" stopOpacity="0" />
         </radialGradient>
       </defs>
 

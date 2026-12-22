@@ -49,7 +49,7 @@ export function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={item.title ?? item.alt}
-      className="fixed inset-0 z-[90] flex flex-col bg-[oklch(0.2_0.04_45/0.94)] backdrop-blur-md"
+      className="on-photo fixed inset-0 z-[90] flex flex-col bg-[oklch(0.2_0.045_205/0.94)] backdrop-blur-md"
       onClick={onClose}
     >
       <div className="flex items-center justify-between px-5 py-4 sm:px-8" onClick={(e) => e.stopPropagation()}>

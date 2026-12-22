@@ -78,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Med Design Studio — Infographiste & Développeur Freelance à Casablanca" },
+      { title: "MedStudio — Infographiste & Développeur Freelance à Casablanca" },
       {
         name: "description",
         content:
           "Mohamed Nassik, infographiste, webdesigner et développeur freelance à Casablanca : identité visuelle, print, sites web sur mesure.",
       },
-      { name: "author", content: "Med Design Studio" },
-      { property: "og:title", content: "Med Design Studio — Infographiste & Développeur Freelance à Casablanca" },
+      { name: "author", content: "MedStudio" },
+      { property: "og:title", content: "MedStudio — Infographiste & Développeur Freelance à Casablanca" },
       {
         property: "og:description",
         content: "Identité visuelle, print et sites web sur mesure, par un freelance basé à Casablanca.",

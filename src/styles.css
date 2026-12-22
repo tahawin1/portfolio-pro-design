@@ -68,42 +68,43 @@
 
 :root {
   --radius: 1.25rem;
-  --background: oklch(0.5 0.085 50);
-  --foreground: oklch(0.96 0.02 70);
-  --card: oklch(0.45 0.08 48);
-  --card-foreground: oklch(0.96 0.02 70);
-  --popover: oklch(0.42 0.075 48);
-  --popover-foreground: oklch(0.96 0.02 70);
-  --primary: oklch(0.94 0.035 70);
-  --primary-foreground: oklch(0.38 0.07 45);
-  --secondary: oklch(0.46 0.08 48);
-  --secondary-foreground: oklch(0.96 0.02 70);
-  --muted: oklch(0.46 0.08 48);
-  --muted-foreground: oklch(0.82 0.04 65);
-  --accent: oklch(0.55 0.09 52);
-  --accent-foreground: oklch(0.96 0.02 70);
-  --destructive: oklch(0.7 0.18 25);
+  /* Aqua Splash, PANTONE 14-4812 TCX (#7BC4C4) */
+  --background: oklch(0.773 0.073 195.7);
+  --foreground: oklch(0.22 0.045 205);
+  --card: oklch(0.83 0.06 195.7);
+  --card-foreground: oklch(0.22 0.045 205);
+  --popover: oklch(0.85 0.055 195.7);
+  --popover-foreground: oklch(0.22 0.045 205);
+  --primary: oklch(0.24 0.05 205);
+  --primary-foreground: oklch(0.97 0.02 190);
+  --secondary: oklch(0.72 0.075 195.7);
+  --secondary-foreground: oklch(0.22 0.045 205);
+  --muted: oklch(0.72 0.075 195.7);
+  --muted-foreground: oklch(0.32 0.05 205);
+  --accent: oklch(0.7 0.08 195.7);
+  --accent-foreground: oklch(0.22 0.045 205);
+  --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.96 0.02 70 / 22%);
-  --input: oklch(0.96 0.02 70 / 28%);
-  --ring: oklch(0.9 0.04 70);
-  --gradient-ember: linear-gradient(100deg, oklch(0.96 0.03 72), oklch(0.88 0.06 62));
-  --shadow-ember: 0 16px 40px -16px oklch(0.2 0.05 40 / 60%);
-  --shadow-card: 0 24px 50px -30px oklch(0.15 0.04 40 / 70%);
-  --glow: oklch(0.88 0.08 65);
+  --border: oklch(0.22 0.045 205 / 22%);
+  --input: oklch(0.22 0.045 205 / 28%);
+  --ring: oklch(0.3 0.05 205);
+  --gradient-ember: linear-gradient(100deg, oklch(0.26 0.05 215), oklch(0.4 0.08 195));
+  --shadow-ember: 0 16px 40px -16px oklch(0.25 0.05 205 / 45%);
+  --shadow-card: 0 24px 50px -30px oklch(0.25 0.05 205 / 55%);
+  --glow: oklch(0.97 0.04 190);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.45 0.08 48);
-  --sidebar-foreground: oklch(0.96 0.02 70);
-  --sidebar-primary: oklch(0.94 0.035 70);
-  --sidebar-primary-foreground: oklch(0.38 0.07 45);
-  --sidebar-accent: oklch(0.5 0.085 50);
-  --sidebar-accent-foreground: oklch(0.96 0.02 70);
-  --sidebar-border: oklch(0.96 0.02 70 / 20%);
-  --sidebar-ring: oklch(0.9 0.04 70);
+  --sidebar: oklch(0.83 0.06 195.7);
+  --sidebar-foreground: oklch(0.22 0.045 205);
+  --sidebar-primary: oklch(0.24 0.05 205);
+  --sidebar-primary-foreground: oklch(0.97 0.02 190);
+  --sidebar-accent: oklch(0.773 0.073 195.7);
+  --sidebar-accent-foreground: oklch(0.22 0.045 205);
+  --sidebar-border: oklch(0.22 0.045 205 / 20%);
+  --sidebar-ring: oklch(0.3 0.05 205);
 }
 
 .dark {
@@ -168,8 +169,8 @@
   }
 
   ::selection {
-    background: oklch(0.94 0.035 70);
-    color: oklch(0.38 0.07 45);
+    background: oklch(0.24 0.05 205);
+    color: oklch(0.97 0.02 190);
   }
 }
 
@@ -199,8 +200,8 @@
 }
 
 @utility glass {
-  background: oklch(0.5 0.085 50 / 55%);
-  border: 1px solid oklch(0.96 0.02 70 / 28%);
+  background: oklch(0.773 0.073 195.7 / 60%);
+  border: 1px solid oklch(0.22 0.045 205 / 22%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -358,7 +359,7 @@
 /* Outlined giant words */
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: 1.2px oklch(0.96 0.02 70 / 70%);
+  -webkit-text-stroke: 1.2px oklch(0.22 0.045 205 / 65%);
 }
 
 /* Spinning circular badge */
@@ -377,7 +378,7 @@
   transition: fill 0.5s ease;
 }
 .sketch .win:hover {
-  fill: oklch(0.9 0.08 65 / 0.22);
+  fill: oklch(0.97 0.04 190 / 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -389,4 +390,17 @@
   .spin-slow {
     animation: none;
   }
+}
+
+/* Content laid over a photograph keeps light text whatever the page theme. */
+.on-photo {
+  --foreground: oklch(0.97 0.02 190);
+  --muted-foreground: oklch(0.92 0.03 190);
+  --border: oklch(0.97 0.02 190 / 30%);
+  --secondary: oklch(0.97 0.02 190 / 14%);
+  color: oklch(0.97 0.02 190);
+}
+.on-photo .btn-gradient {
+  background: oklch(0.97 0.02 190);
+  color: oklch(0.22 0.045 205);
 }

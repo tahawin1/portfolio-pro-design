@@ -58,11 +58,11 @@ export function Cursor() {
   return (
     <div ref={ring} aria-hidden className="pointer-events-none fixed top-0 left-0 z-[70] will-change-transform">
       <div
-        className="flex items-center justify-center rounded-full border border-[oklch(0.96_0.02_70)] text-[10px] tracking-[0.2em] text-[oklch(0.38_0.07_45)] uppercase transition-[width,height,background-color] duration-300 ease-out"
+        className="flex items-center justify-center rounded-full border border-[oklch(0.24_0.05_205)] text-[10px] tracking-[0.2em] text-[oklch(0.97_0.02_190)] uppercase transition-[width,height,background-color] duration-300 ease-out"
         style={{
           width: size,
           height: size,
-          backgroundColor: mode === "label" ? "oklch(0.96 0.03 72)" : mode === "link" ? "oklch(0.96 0.02 70 / 14%)" : "oklch(0.96 0.02 70)",
+          backgroundColor: mode === "label" ? "oklch(0.24 0.05 205)" : mode === "link" ? "oklch(0.24 0.05 205 / 14%)" : "oklch(0.24 0.05 205)",
         }}
       >
         {mode === "label" ? label : ""}

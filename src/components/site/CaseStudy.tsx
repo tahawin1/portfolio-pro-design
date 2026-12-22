@@ -52,13 +52,13 @@ export function CaseStudy({ project, story, next }: { project: Project; story: P
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-6 pb-14 sm:px-12">
+      <section className="on-photo relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-6 pb-14 sm:px-12">
         <img src={project.cover} alt={`${project.name} : visuel principal`} className="absolute inset-0 h-full w-full scale-105 object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-[oklch(0.5_0.085_50)] opacity-40 mix-blend-multiply" />
+        <div aria-hidden className="absolute inset-0 bg-[oklch(0.3_0.06_205)] opacity-25" />
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to bottom, oklch(0.3 0.05 45 / 0.55) 0%, transparent 30%, transparent 45%, var(--background) 100%)" }}
+          style={{ background: "linear-gradient(to bottom, oklch(0.2 0.045 205 / 0.5) 0%, transparent 30%, transparent 40%, oklch(0.2 0.045 205 / 0.88) 100%)" }}
         />
         <div className="relative">
           <Link

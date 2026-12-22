@@ -1,5 +1,5 @@
 /**
- * Med Design Studio mark: an "M" whose centre vertex is a vector anchor point,
+ * MedStudio mark: an "M" whose centre vertex is a vector anchor point,
  * inside a rounded frame (the studio sign). Uses currentColor so it follows the theme.
  */
 export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
@@ -26,7 +26,7 @@ export function Logo({ className = "" }: { className?: string }) {
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <LogoMark />
       <span className="font-display text-[13px] tracking-[0.28em] whitespace-nowrap uppercase">
-        Med Design Studio
+        MedStudio
       </span>
     </span>
   );
