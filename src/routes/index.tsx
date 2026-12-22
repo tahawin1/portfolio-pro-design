@@ -17,8 +17,8 @@ import { BRAND, PROCESS_STEPS, PROJECTS, REFERENCES, SERVICES, STATS } from "@/l
 const TITLE = "Infographiste & Développeur web à Casablanca | MedStudio";
 const DESCRIPTION =
   "Mohamed Nassik (infographiste) et Najah Taha (développeur web) à Casablanca : identité visuelle, print, sites web sur mesure.";
-const BAND_IMAGE = "https://hdesign.ma/style/images/art/freelance_maroc.jpg";
-const HERO_IMAGE = "https://hdesign.ma/style/images/art/freelance_maroc.jpg";
+const BAND_IMAGE = "/projects/eclats/couverture-2024-verte.jpg";
+const HERO_IMAGE = "/projects/eclats/couverture-2024-verte.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -68,8 +68,8 @@ function ParallaxBand({ src, alt, children }: { src: string; alt: string; childr
 
   return (
     <div ref={wrap} className="on-photo relative h-[85vh] min-h-[480px] overflow-hidden">
-      <img ref={img} src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[30%_88%] will-change-transform" />
-      <div aria-hidden className="absolute inset-0 bg-[oklch(0.3_0.06_205)] opacity-55" />
+      <img ref={img} src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[36%_50%] sm:object-[50%_50%] will-change-transform" />
+      <div aria-hidden className="absolute inset-0 bg-[oklch(0.3_0.06_205)] opacity-40" />
       <div
         aria-hidden
         className="absolute inset-0"
@@ -278,7 +278,7 @@ function Index() {
       </section>
 
       {/* Atmosphere band */}
-      <ParallaxBand src={BAND_IMAGE} alt="Palette de peinture, pinceaux et tubes : l'atelier créatif">
+      <ParallaxBand src={BAND_IMAGE} alt="Couverture du catalogue Éclats de Rêves, un projet MedStudio">
         <SplitText text={"Une identité forte,\ndes supports qui prennent leur temps."} className="max-w-3xl text-2xl leading-snug sm:text-4xl" />
       </ParallaxBand>
 
