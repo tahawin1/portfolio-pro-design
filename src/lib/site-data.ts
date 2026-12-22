@@ -379,6 +379,87 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "balea",
+    name: "Balea",
+    category: "Impression",
+    text: "Étiquettes de soin en français : gel douche, déodorants, solaire Sundance, huile capillaire et gamme Men.",
+    description:
+      "Adaptation en français d'étiquettes de produits de soin des gammes Balea et Sundance : gel douche, déodorants, crème solaire, huile capillaire et gel douche Balea Men. Mise en page de chaque étiquette à plat, mentions légales, ingrédients et pictogrammes de recyclage.",
+    highlights: ["Étiquettes", "Mentions légales", "Mise en page", "Prêt pour l'impression"],
+    cover: "/projects/balea/very-cherry-etiquette.jpg",
+    gallery: [
+      "/projects/balea/sundance-etiquette.jpg",
+      "/projects/balea/golden-moon-etiquette.jpg",
+      "/projects/balea/huile-capillaire-etiquette.jpg",
+    ],
+    story: {
+      client: "Balea · Sundance",
+      sector: "Soin & cosmétique",
+      place: "Casablanca, Maroc",
+      services: ["Mise en page d'étiquettes", "Adaptation en français", "Mentions légales", "Fichiers prêts à imprimer"],
+      tagline: "Des étiquettes de soin lisibles, complètes et prêtes à imprimer.",
+      heading: "Tout dire,\nsans étouffer le design.",
+      intro: [
+        "Un produit de soin porte beaucoup d'informations : mode d'emploi, ingrédients, avertissements, pictogrammes de recyclage, code-barres, adresses de distribution. Ce dossier réunit six étiquettes des gammes Balea, Balea Men et Sundance, adaptées en français.",
+        "Chaque étiquette est dessinée à plat, aux dimensions du flacon : face avant avec l'univers de la gamme, dos très dense mais ordonné, repères de coupe et de pliage.",
+        "Mon travail : la mise en page et l'adaptation des textes en français, puis la préparation des fichiers pour l'impression.",
+      ],
+      facts: [
+        { value: "6", label: "étiquettes adaptées en français" },
+        { value: "3", label: "gammes : Balea, Balea Men, Sundance" },
+        { value: "100 – 300 ml", label: "formats de flacons, tubes et aérosols" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · Gel douche",
+          title: "Very Cherry, un cornet de fruits.",
+          text: "Édition limitée parfumée à la cerise et au fruit du dragon : une boule de glace, des orchidées et des cerises sur fond rose. Le dos accueille le texte de présentation, la tolérance cutanée, les ingrédients et les logos de recyclage.",
+          layout: "wide",
+          images: [
+            { src: "/projects/balea/very-cherry-etiquette.jpg", alt: "Étiquette à plat du gel douche Balea Very Cherry, 300 ml", w: 1280, h: 1157, title: "Balea Very Cherry", caption: "Étiquette à plat : dos à gauche, face avant à droite, 300 ml." },
+          ],
+        },
+        {
+          eyebrow: "02 · Déodorants",
+          title: "Vanille & coco, Golden Moon.",
+          text: "Deux déodorants sans aluminium, deux ambiances : un ocre chaud avec noix de coco et fleur de vanille, un violet profond avec pivoines dorées. Même structure pour le dos : bandeau Sûr et soigné, mode d'emploi, avertissements aérosol et pictogrammes.",
+          layout: "duo",
+          images: [
+            { src: "/projects/balea/vanille-coco-etiquette.jpg", alt: "Étiquette à plat du déodorant Balea Vanille et coco, 200 ml", w: 1280, h: 1154, title: "Vanille & coco", caption: "Déodorant 0 % aluminium, 200 ml." },
+            { src: "/projects/balea/golden-moon-etiquette.jpg", alt: "Étiquette à plat du déodorant parfum Balea Golden Moon, 150 ml", w: 1195, h: 1280, title: "Golden Moon", caption: "Déodorant parfum 0 % aluminium, 150 ml." },
+          ],
+        },
+        {
+          eyebrow: "03 · Sundance",
+          title: "Crème solaire 50+, très haute protection.",
+          text: "Un orange solaire, un soleil jaune et des feuilles tropicales aquarellées. L'étiquette trapézoïdale d'un tube de 100 ml porte les arguments produit, le mode d'emploi détaillé et les pictogrammes : résistante à l'eau, non grasse, 24 h de soin hydratant.",
+          layout: "wide",
+          images: [
+            { src: "/projects/balea/sundance-etiquette.jpg", alt: "Étiquette à plat de la crème solaire Sundance 50+, 100 ml", w: 1280, h: 803, title: "Sundance 50+", caption: "Étiquette de tube, 100 ml." },
+          ],
+        },
+        {
+          eyebrow: "04 · Balea Professional",
+          title: "Réparation intensive à l'huile.",
+          text: "Une huile capillaire de 100 ml pour cheveux abîmés : or et noir, gouttes d'huile en gros plan, arguments en bandeaux sur la face, mode d'emploi, tolérance cutanée et ingrédients au dos.",
+          layout: "wide",
+          images: [
+            { src: "/projects/balea/huile-capillaire-etiquette.jpg", alt: "Étiquette à plat de l'huile capillaire Balea Professional réparation intensive, 100 ml", w: 1280, h: 1001, title: "Huile capillaire", caption: "Face avant à gauche, dos à droite, 100 ml." },
+          ],
+        },
+        {
+          eyebrow: "05 · Balea Men",
+          title: "Gel douche au charbon actif, 3 en 1.",
+          text: "Un noir profond, des éclats de charbon et un logotype argenté à filet orange pour la gamme masculine. Étiquette à plat présentée à côté du flacon de 300 ml.",
+          layout: "wide",
+          images: [
+            { src: "/projects/balea/men-charbon-actif.jpg", alt: "Étiquette à plat et flacon du gel douche Balea Men au charbon actif, 300 ml", w: 1396, h: 770, title: "Balea Men", caption: "Gel douche au charbon actif, 300 ml." },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "amayya",
     name: "Amayya",
     category: "Impression",
