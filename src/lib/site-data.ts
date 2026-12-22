@@ -101,6 +101,8 @@ export type ProjectStory = {
   place: string;
   services: string[];
   tagline: string;
+  /** Headline of the "Le projet" section. "\n" makes a line break. */
+  heading: string;
   intro: string[];
   facts: { value: string; label: string }[];
   chapters: {
@@ -147,6 +149,7 @@ export const PROJECTS: Project[] = [
       place: "Lausanne, Suisse",
       services: ["Visuels de campagne", "Brochure commerciale", "Mise en page print", "Mockups de présentation"],
       tagline: "Boostez votre énergie. Révélez votre plein potentiel.",
+      heading: "Redéfinir\nl'hydratation en salle.",
       intro: [
         "Dans les salles de sport, tout a évolué : les machines, les applications, les suivis. Sauf l'hydratation, restée figée dans le passé : trop de sucre, des déchets plastiques, aucune précision.",
         "VOLT. répond avec un distributeur de nutrition de haute précision, fraîche et dosée au milligramme. Pour les membres, une nutrition qui maximise chaque séance. Pour le club, un centre de profit automatisé.",
@@ -196,6 +199,92 @@ export const PROJECTS: Project[] = [
             { src: "/projects/volt/brochure-histoire.jpg", alt: "Page Notre histoire : l'ambition VOLT.", w: 1280, h: 932, title: "Notre histoire", caption: "De Lausanne à la performance : le constat et la mission de VOLT." },
             { src: "/projects/volt/brochure-produits.jpg", alt: "Page Nos produits VOLT.", w: 1280, h: 916, title: "Nos produits", caption: "Volt Strong, Drain, Energy et Ionic, avec leurs dosages." },
             { src: "/projects/volt/brochure-offre.jpg", alt: "Page Notre offre VOLT.", w: 1280, h: 916, title: "Notre offre", caption: "Le point d'équilibre à 64 membres et la performance financière." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "eclats-de-reves",
+    name: "Éclats de Rêves",
+    category: "Impression",
+    text: "Chocolatier à Casablanca : catalogues 2023 et 2024, couvertures et pages produits.",
+    description:
+      "Éclats de Rêves est un chocolatier de Casablanca dont les plateaux, coupes et coffrets se choisissent sur catalogue. Deux éditions (2023 et 2024) mises en page pour donner envie d'offrir : couvertures soignées, collections mises en scène et pages produits claires.",
+    highlights: ["Catalogues 2023 & 2024", "Couvertures", "Pages produits", "Mockups de présentation"],
+    cover: "/projects/eclats/couverture-2024-verte.jpg",
+    gallery: [
+      "/projects/eclats/couverture-2024-noire-chocolats.jpg",
+      "/projects/eclats/couverture-2023-chocolat.jpg",
+      "/projects/eclats/collection-emeraude.jpg",
+      "/projects/eclats/collection-rubis.jpg",
+    ],
+    story: {
+      client: "Éclats de Rêves",
+      sector: "Chocolaterie & coffrets cadeaux",
+      place: "Casablanca, Maroc",
+      services: ["Catalogues 2023 & 2024", "Couvertures", "Mise en page produits", "Mockups de présentation"],
+      tagline: "Des catalogues de chocolatier, à feuilleter comme un écrin.",
+      heading: "Un catalogue\ndigne des chocolats.",
+      intro: [
+        "Éclats de Rêves est un chocolatier de Casablanca. Ses plateaux, coupes et coffrets de chocolats se choisissent sur catalogue : chaque modèle est numéroté, avec son poids et son prix en dirhams.",
+        "L'enjeu : faire d'un catalogue de produits un bel objet. Les plateaux, verts, dorés ou nacrés, devaient respirer, rester faciles à comparer et donner envie d'offrir.",
+        "Mon travail : la mise en page des catalogues 2023 et 2024, des couvertures aux pages produits, et leur présentation en mockups.",
+      ],
+      facts: [
+        { value: "2", label: "éditions du catalogue : 2023 et 2024" },
+        { value: "20+", label: "modèles numérotés de plateaux et coupes" },
+        { value: "250 g – 3 kg", label: "de la petite coupe au grand plateau" },
+      ],
+      chapters: [
+        {
+          eyebrow: "01 · L'identité",
+          title: "Un blason de chocolatier, vert sauge et or.",
+          text: "Le monogramme « E » entouré de feuillages signe chaque couverture. Sur la version 2024 en vert sauge, le plateau étagé prend toute la place : vases, bois clair et lumière douce installent un décor d'intérieur.",
+          layout: "wide",
+          images: [
+            { src: "/projects/eclats/couverture-2024-verte.jpg", alt: "Couverture du catalogue 2024 Éclats de Rêves, fond vert sauge et plateau de chocolats", w: 1280, h: 852, title: "Catalogue 2024", caption: "Couverture vert sauge : le plateau étagé en vedette." },
+          ],
+        },
+        {
+          eyebrow: "02 · Édition 2024",
+          title: "Deux couvertures sombres, chocolat et cacao.",
+          text: "Fond noir, motifs géométriques dorés et pralines en cercle d'un côté ; tamis de cacao et carrés de chocolat de l'autre. Le logo passe en blanc, le texte reste discret.",
+          layout: "wide",
+          images: [
+            { src: "/projects/eclats/couverture-2024-noire-chocolats.jpg", alt: "Couverture noire du catalogue 2024 avec des pralines et des motifs dorés", w: 1280, h: 852, title: "Pralines", caption: "Pralines en cercle sur un motif géométrique doré." },
+            { src: "/projects/eclats/couverture-2024-cacao.jpg", alt: "Couverture noire du catalogue 2024 avec du cacao tamisé sur des carrés de chocolat", w: 1280, h: 852, title: "Cacao", caption: "Le cacao tamisé sur une pile de chocolat." },
+          ],
+        },
+        {
+          eyebrow: "03 · Édition 2023",
+          title: "Chocolat chaud, puis vert profond et or.",
+          text: "L'édition 2023 joue la gourmandise : bandeau chocolat et photo de carrés fondants. L'intérieur de couverture, lui, passe au vert profond rehaussé de poudre d'or, avec les coordonnées de la maison au dos.",
+          layout: "wide",
+          images: [
+            { src: "/projects/eclats/couverture-2023-chocolat.jpg", alt: "Couverture du catalogue 2023 aux tons chocolat", w: 1280, h: 746, title: "Couverture 2023", caption: "Bandeau chocolat et carrés fondants." },
+            { src: "/projects/eclats/couverture-2023-vert-or.jpg", alt: "Catalogue 2023 ouvert : couverture et quatrième de couverture vert profond et or", w: 1280, h: 746, title: "Couverture & dos", caption: "Vert profond, feuillages dorés, coordonnées et conditions au dos." },
+          ],
+        },
+        {
+          eyebrow: "04 · Les collections",
+          title: "Émeraude et Rubis, mises en scène.",
+          text: "Chaque collection s'ouvre sur une double page de présentation : photo de studio cadrée dans un filet doré, titre en capitales dorées.",
+          layout: "wide",
+          images: [
+            { src: "/projects/eclats/collection-emeraude.jpg", alt: "Double page Collection Émeraude du catalogue", w: 1280, h: 852, title: "Collection Émeraude", caption: "Coupes et plateaux aux reflets verts et dorés." },
+            { src: "/projects/eclats/collection-rubis.jpg", alt: "Double page Collection Rubis et plats ronds du catalogue", w: 1280, h: 852, title: "Collection Rubis", caption: "Plateaux, coffrets et un plat rond orné d'un oiseau d'argent." },
+          ],
+        },
+        {
+          eyebrow: "05 · Les pages produits",
+          title: "Des plateaux à comparer d'un coup d'œil.",
+          text: "Fond de papier froissé, double filet doré, branches dorées dans le coin : chaque page présente un à trois modèles avec leur numéro, leur poids et leur prix. Touchez une double page pour la lire en grand.",
+          layout: "trio",
+          images: [
+            { src: "/projects/eclats/pages-coupes.jpg", alt: "Double page de plateaux et de coupes avec poids et prix", w: 1280, h: 852, title: "Plateaux & coupes", caption: "Numéro, poids et prix sous chaque modèle." },
+            { src: "/projects/eclats/pages-coupes-vertes.jpg", alt: "Double page de grands plats et de coupes vertes", w: 1280, h: 852, title: "Plats & coupes vertes", caption: "Le grand plat ovale en pleine page, les coupes en face." },
+            { src: "/projects/eclats/pages-plateaux-ronds.jpg", alt: "Double page de plateaux ronds de différentes tailles", w: 1280, h: 852, title: "Plateaux ronds", caption: "Du petit au grand format, sur la même grille." },
           ],
         },
       ],

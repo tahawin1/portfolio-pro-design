@@ -53,7 +53,7 @@ export function CaseStudy({ project, story, next }: { project: Project; story: P
     <>
       {/* Hero */}
       <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-6 pb-14 sm:px-12">
-        <img src={project.cover} alt={`${project.name} : distributeur de nutrition sportive`} className="absolute inset-0 h-full w-full scale-105 object-cover" />
+        <img src={project.cover} alt={`${project.name} : visuel principal`} className="absolute inset-0 h-full w-full scale-105 object-cover" />
         <div aria-hidden className="absolute inset-0 bg-[oklch(0.5_0.085_50)] opacity-40 mix-blend-multiply" />
         <div
           aria-hidden
@@ -72,7 +72,9 @@ export function CaseStudy({ project, story, next }: { project: Project; story: P
             Étude de cas · {project.category}
           </p>
           <h1
-            className="fade-up font-display mt-3 text-[26vw] leading-[0.85] tracking-[0.04em] sm:text-[16rem]"
+            className={`fade-up font-display mt-3 leading-[0.9] tracking-[0.04em] ${
+              project.name.length > 8 ? "text-[13vw] sm:text-[9rem]" : "text-[26vw] sm:text-[16rem]"
+            }`}
             style={delay(0.4)}
           >
             {project.name}
@@ -106,7 +108,7 @@ export function CaseStudy({ project, story, next }: { project: Project; story: P
           <Reveal>
             <p className="tracked text-[11px] opacity-75">Le projet</p>
           </Reveal>
-          <SplitText text={"Redéfinir\nl'hydratation en salle."} className="mt-4 text-3xl leading-[1.2] sm:text-5xl" />
+          <SplitText text={story.heading} className="mt-4 text-3xl leading-[1.2] sm:text-5xl" />
         </div>
         <div className="space-y-6 lg:pt-10">
           {story.intro.map((p, i) => (
