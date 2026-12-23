@@ -1,6 +1,9 @@
 /** Local landing pages: one service, one city. Each has its own unique text, FAQ and examples. */
 export type CityPage = {
   slug: string;
+  lang: "fr" | "en";
+  /** Slug of the same page in the other language (hreflang). */
+  alt: string;
   /** Short label used in links. */
   label: string;
   title: string;
@@ -18,6 +21,8 @@ export type CityPage = {
 export const CITY_PAGES: CityPage[] = [
   {
     slug: "creation-site-web-casablanca",
+    lang: "fr",
+    alt: "web-design-casablanca",
     label: "Création de site web à Casablanca",
     title: "Création de site web à Casablanca | MedStudio",
     description:
@@ -51,6 +56,8 @@ export const CITY_PAGES: CityPage[] = [
   },
   {
     slug: "creation-logo-casablanca",
+    lang: "fr",
+    alt: "logo-design-casablanca",
     label: "Création de logo et identité visuelle à Casablanca",
     title: "Création de logo à Casablanca | MedStudio",
     description:
@@ -84,6 +91,8 @@ export const CITY_PAGES: CityPage[] = [
   },
   {
     slug: "design-print-packaging-casablanca",
+    lang: "fr",
+    alt: "print-packaging-design-casablanca",
     label: "Design print et packaging à Casablanca",
     title: "Design print et packaging à Casablanca | MedStudio",
     description:
@@ -117,6 +126,8 @@ export const CITY_PAGES: CityPage[] = [
   },
   {
     slug: "boutique-en-ligne-casablanca",
+    lang: "fr",
+    alt: "online-store-casablanca",
     label: "Boutique en ligne à Casablanca",
     title: "Création de boutique en ligne à Casablanca | MedStudio",
     description:
@@ -147,5 +158,75 @@ export const CITY_PAGES: CityPage[] = [
       { question: "La boutique fonctionnera-t-elle bien sur téléphone ?", answer: "Oui. Elle est conçue d'abord pour le mobile, où se font la plupart des achats, puis adaptée à l'ordinateur." },
     ],
     serviceType: "Création de boutique en ligne",
+  },
+  {
+    slug: "infographiste-casablanca",
+    lang: "fr",
+    alt: "graphic-designer-casablanca",
+    label: "Infographiste à Casablanca",
+    title: "Infographiste à Casablanca | MedStudio",
+    description:
+      "Infographiste à Casablanca : logo, identité visuelle, brochures, catalogues, étiquettes et packaging. Mohamed Nassik crée vos supports. Devis gratuit.",
+    h1: "Infographiste à Casablanca",
+    kicker: "Logo · Print · Packaging · Réseaux sociaux",
+    intro: [
+      "Vous cherchez un infographiste à Casablanca pour donner une vraie image à votre marque ? Mohamed Nassik conçoit des logos, des identités visuelles et tous les supports du quotidien : cartes de visite, brochures, catalogues, flyers, étiquettes, emballages et visuels pour les réseaux sociaux.",
+      "Il travaille pour des marques de l'agroalimentaire, de la cosmétique, de l'hôtellerie, de la santé et de la distribution. Chaque projet commence par un brief clair, passe par des pistes créatives que vous validez, et se termine par des fichiers propres, prêts pour l'imprimeur comme pour le web.",
+    ],
+    offers: [
+      { title: "Logo et identité visuelle", text: "Un logo lisible partout, une palette et des typographies cohérentes, et une charte pour garder la même image dans le temps." },
+      { title: "Brochures et catalogues", text: "Une mise en page claire qui valorise vos produits et facilite la lecture, du dépliant au catalogue complet." },
+      { title: "Packaging et étiquettes", text: "Des emballages qui se démarquent en rayon, avec les mentions utiles bien intégrées." },
+      { title: "Visuels et mockups", text: "Des présentations réalistes de vos supports pour valider avant impression et présenter votre projet." },
+    ],
+    steps: [
+      { title: "Brief", text: "Votre activité, vos clients et vos références." },
+      { title: "Pistes créatives", text: "Premières propositions rapides pour avancer ensemble." },
+      { title: "Ajustements", text: "Nous affinons jusqu'à ce que le rendu vous corresponde." },
+      { title: "Fichiers livrés", text: "Fichiers sources et formats prêts pour l'imprimeur et le web." },
+    ],
+    projects: ["volt", "eclats-de-reves", "luno-food-industry", "balea"],
+    faq: [
+      { question: "Quelle est la différence entre un infographiste et un graphiste ?", answer: "Dans l'usage courant, les deux termes désignent le même métier : concevoir des visuels (logos, supports imprimés, packaging, visuels web). Au Maroc, « infographiste » est le terme le plus employé." },
+      { question: "Travaillez-vous uniquement à Casablanca ?", answer: "Nous sommes basés à Casablanca, mais la plupart des échanges se font à distance (téléphone, WhatsApp, visio) : nous travaillons avec des clients dans tout le Maroc et à l'international." },
+      { question: "Puis-je vous confier le logo puis le site web ?", answer: "Oui. Mohamed Nassik conçoit l'identité et Najah Taha, développeur web, réalise le site : le brief est unique et l'image reste cohérente du logo jusqu'à l'écran." },
+      { question: "Quels fichiers recevrai-je ?", answer: "Les fichiers sources et les exports utiles : formats vectoriels, images pour le web et fichiers prêts pour l'impression, selon les supports commandés." },
+    ],
+    serviceType: "Services d'infographie",
+  },
+  {
+    slug: "developpeur-web-casablanca",
+    lang: "fr",
+    alt: "web-developer-casablanca",
+    label: "Développeur web à Casablanca",
+    title: "Développeur web à Casablanca | MedStudio",
+    description:
+      "Développeur web à Casablanca : sites vitrines, boutiques en ligne et applications sur mesure, rapides et sécurisés. Najah Taha, ingénieur en cybersécurité.",
+    h1: "Développeur web à Casablanca",
+    kicker: "Sites sur mesure · Sécurité · Performance",
+    intro: [
+      "Besoin d'un développeur web à Casablanca pour un site qui soit à la fois beau, rapide et sûr ? Najah Taha conçoit et développe des sites vitrines, des boutiques en ligne et des interfaces sur mesure, avec les technologies web modernes.",
+      "Ingénieur en cybersécurité de formation, il intègre la sécurité dès le départ : HTTPS, formulaires protégés, gestion soignée des données. Il travaille main dans la main avec l'infographiste de MedStudio pour que le design validé soit fidèlement reproduit à l'écran.",
+    ],
+    offers: [
+      { title: "Sites vitrines et de services", text: "Un site clair qui présente votre activité et mène vos visiteurs jusqu'au contact." },
+      { title: "Boutiques en ligne", text: "Catalogue, panier et commandes, avec une administration simple pour gérer vos produits." },
+      { title: "Performance et référencement de base", text: "Pages rapides, balises soignées, plan du site et données structurées pour être bien compris par Google." },
+      { title: "Sécurité et maintenance", text: "Bonnes pratiques de sécurité à la conception, puis un accompagnement pour garder le site à jour." },
+    ],
+    steps: [
+      { title: "Cadrage", text: "Objectifs, pages, fonctionnalités et contraintes techniques." },
+      { title: "Maquette", text: "Le design est validé avant le développement." },
+      { title: "Développement", text: "Code propre, site responsive, testé sur mobile et ordinateur." },
+      { title: "Mise en ligne et suivi", text: "Publication, vérifications et explications pour le gérer vous-même." },
+    ],
+    projects: ["pressing-zerktouni", "hotel-ryad", "zuoss-shop", "taj-auto-accessoire"],
+    faq: [
+      { question: "Quelles technologies utilisez-vous ?", answer: "Des technologies web modernes (HTML, CSS, React) pour des sites rapides, ainsi que d'autres outils selon le besoin du projet. Le choix est expliqué dans le devis." },
+      { question: "Mon site sera-t-il sécurisé ?", answer: "Oui. Le HTTPS, la protection des formulaires et la gestion soignée des données font partie du travail dès la conception." },
+      { question: "Pouvez-vous reprendre un site existant ?", answer: "Oui. Nous analysons l'existant, conservons ce qui fonctionne et corrigeons la lenteur, la sécurité ou l'affichage mobile." },
+      { question: "Pouvez-vous développer un design que j'ai déjà ?", answer: "Oui. Si vous disposez déjà d'une maquette, nous pouvons nous occuper uniquement du développement." },
+    ],
+    serviceType: "Développement web",
   },
 ];

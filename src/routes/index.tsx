@@ -15,7 +15,7 @@ import { WorksTrack } from "@/components/site/WorksTrack";
 import { pageHead } from "@/lib/seo";
 import { BRAND, PROCESS_STEPS, PROJECTS, SERVICES, STATS } from "@/lib/site-data";
 
-const TITLE = "MedStudio | Infographiste & création de sites web à Casablanca";
+const TITLE = "MedStudio | Infographiste & sites web à Casablanca";
 const DESCRIPTION =
   "Mohamed Nassik (infographiste) et Najah Taha (développeur web) à Casablanca : identité visuelle, print, sites web sur mesure.";
 const HERO_IMAGE = "/og-medstudio.png";

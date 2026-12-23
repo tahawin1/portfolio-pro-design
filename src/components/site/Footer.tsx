@@ -1,32 +1,44 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Phone, MessageCircle, MapPin } from "lucide-react";
 
 import { CITY_PAGES } from "@/lib/city-pages";
+import { CITY_PAGES_EN } from "@/lib/city-pages-en";
+import { altPath, langOf, NAV_EN } from "@/lib/i18n";
 import { BRAND, NAV_LINKS } from "@/lib/site-data";
 import { Logo } from "@/components/site/Logo";
 
 export function Footer() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const en = langOf(pathname) === "en";
+  const nav = en ? [...NAV_EN, { label: "Français", to: altPath(pathname) }] : [...NAV_LINKS, { label: "Guides", to: "/guides" }, { label: "English", to: altPath(pathname) }];
   return (
     <footer className="surface-deep border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" aria-label={BRAND.name}>
+          <Link to={en ? "/en" : "/"} aria-label={BRAND.name}>
             <Logo tone="light" className="h-14 sm:h-14" />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            {BRAND.designer}, infographiste, et {BRAND.developer}, développeur web, à {BRAND.city}.
-            Identité visuelle, print et sites web, un seul projet.
+            {en
+              ? `${BRAND.designer}, graphic designer, and ${BRAND.developer}, web developer, in ${BRAND.city}, Morocco. Brand identity, print and websites, one project.`
+              : `${BRAND.designer}, infographiste, et ${BRAND.developer}, développeur web, à ${BRAND.city}. Identité visuelle, print et sites web, un seul projet.`}
           </p>
         </div>
 
         <div>
-          <h3 className="tracked text-xs">Navigation</h3>
+          <h3 className="tracked text-xs">{en ? "Navigation" : "Navigation"}</h3>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            {NAV_LINKS.map((link) => (
-              <li key={link.to}>
-                <Link to={link.to} className="transition-colors hover:text-foreground">
-                  {link.label}
-                </Link>
+            {nav.map((link) => (
+              <li key={link.to + link.label}>
+                {link.label === "English" || link.label === "Français" ? (
+                  <a href={link.to} hrefLang={link.label === "English" ? "en" : "fr"} lang={link.label === "English" ? "en" : "fr"} className="transition-colors hover:text-foreground">
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link to={link.to as "/"} className="transition-colors hover:text-foreground">
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -35,11 +47,17 @@ export function Footer() {
         <div>
           <h3 className="tracked text-xs">Services</h3>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            {CITY_PAGES.map((c) => (
+            {(en ? CITY_PAGES_EN : CITY_PAGES).map((c) => (
               <li key={c.slug}>
-                <Link to="/services/$slug" params={{ slug: c.slug }} className="transition-colors hover:text-foreground">
-                  {c.label}
-                </Link>
+                {en ? (
+                  <Link to="/en/services/$slug" params={{ slug: c.slug }} className="transition-colors hover:text-foreground">
+                    {c.label}
+                  </Link>
+                ) : (
+                  <Link to="/services/$slug" params={{ slug: c.slug }} className="transition-colors hover:text-foreground">
+                    {c.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -61,7 +79,7 @@ export function Footer() {
               </a>
             </li>
             <li className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0" /> {BRAND.city}, {BRAND.country}
+              <MapPin className="h-4 w-4 shrink-0" /> {BRAND.city}, {en ? "Morocco" : BRAND.country}
             </li>
           </ul>
         </div>
@@ -72,7 +90,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {BRAND.name} — {BRAND.owner}, {BRAND.city}.
           </p>
-          <p>Identité visuelle · Print · Web</p>
+          <p>{en ? "Brand identity · Print · Web" : "Identité visuelle · Print · Web"}</p>
         </div>
       </div>
     </footer>
