@@ -30,6 +30,20 @@ export function WebShowcase({ projects }: { projects: Project[] }) {
     row.addEventListener("scroll", onScroll, { passive: true });
     return () => row.removeEventListener("scroll", onScroll);
   }, [projects.length]);
+  const [btnTop, setBtnTop] = useState<number | string>("30%");
+  useEffect(() => {
+    const measure = () => {
+      const img = rowRef.current?.querySelector("img");
+      const wrap = rowRef.current?.parentElement;
+      if (!img || !wrap) return;
+      const r = img.getBoundingClientRect();
+      const w = wrap.getBoundingClientRect();
+      if (r.height) setBtnTop(r.top - w.top + r.height / 2);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [projects.length]);
   const go = (dir: 1 | -1) => rowRef.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
 
   return (
@@ -47,6 +61,29 @@ export function WebShowcase({ projects }: { projects: Project[] }) {
         </p>
       </Reveal>
 
+      <div className="relative">
+      <div className="pointer-events-none absolute inset-x-0 z-20 flex -translate-y-1/2 items-center justify-between px-0 lg:-mx-6 lg:px-0" style={{ top: btnTop }}>
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            disabled={active === 0}
+            aria-label="Site précédent"
+            data-cursor="Précédent"
+            className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background/75 shadow-lg backdrop-blur transition hover:scale-105 hover:bg-background disabled:pointer-events-none disabled:opacity-0"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            disabled={atEnd}
+            aria-label="Site suivant"
+            data-cursor="Suivant"
+            className="btn-gradient pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition hover:scale-105 disabled:pointer-events-none disabled:opacity-0"
+          >
+            <ArrowRight className="h-5 w-5" />
+          </button>
+        </div>
       <div
         ref={rowRef}
         className="-mx-6 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] sm:mx-0 sm:gap-8 sm:px-0 [&::-webkit-scrollbar]:hidden"
@@ -78,33 +115,12 @@ export function WebShowcase({ projects }: { projects: Project[] }) {
           </Reveal>
         ))}
       </div>
+      </div>
 
       <div className="mt-6 flex items-center gap-4">
         <span className="tracked text-[11px]">
           {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
         </span>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            disabled={active === 0}
-            aria-label="Site précédent"
-            data-cursor="Précédent"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:bg-secondary disabled:opacity-30"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            disabled={atEnd}
-            aria-label="Site suivant"
-            data-cursor="Suivant"
-            className="btn-gradient flex h-11 w-11 items-center justify-center rounded-full disabled:opacity-40"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
         <span className="h-px flex-1 bg-border" />
       </div>
 

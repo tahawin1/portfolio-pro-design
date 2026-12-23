@@ -41,6 +41,21 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
     };
   }, [projects.length]);
 
+  const [btnTop, setBtnTop] = useState<number | string>("40%");
+  useEffect(() => {
+    const measure = () => {
+      const img = trackRef.current?.querySelector("img");
+      const wrap = trackRef.current?.parentElement;
+      if (!img || !wrap) return;
+      const r = img.getBoundingClientRect();
+      const w = wrap.getBoundingClientRect();
+      if (r.height) setBtnTop(r.top - w.top + r.height / 2);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [projects.length]);
+
   /** Scroll the page to the position where project `i` is in front. */
   const goTo = (i: number) => {
     const section = sectionRef.current;
@@ -69,6 +84,29 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
           </h2>
         </div>
 
+        <div className="relative">
+        <div className="pointer-events-none absolute inset-x-0 z-20 flex -translate-y-1/2 items-center justify-between px-2 sm:px-4" style={{ top: btnTop }}>
+          <button
+            type="button"
+            onClick={() => goTo(active - 1)}
+            disabled={active === 0}
+            aria-label="Projet précédent"
+            data-cursor="Précédent"
+            className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background/75 shadow-lg backdrop-blur transition hover:scale-105 hover:bg-background disabled:pointer-events-none disabled:opacity-0"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(active + 1)}
+            disabled={active >= projects.length - 1}
+            aria-label="Projet suivant"
+            data-cursor="Suivant"
+            className="btn-gradient pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition hover:scale-105 disabled:pointer-events-none disabled:opacity-0"
+          >
+            <ArrowRight className="h-5 w-5" />
+          </button>
+        </div>
         <div ref={trackRef} className="mt-10 flex w-max gap-6 px-6 will-change-transform sm:gap-10 sm:px-12">
           {projects.map((p, i) => (
             <Link
@@ -94,33 +132,12 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
             </Link>
           ))}
         </div>
+        </div>
 
-        <div className="mt-10 flex items-center gap-4 px-6 sm:px-12">
+        <div className="mt-8 flex items-center gap-4 px-6 sm:px-12">
           <span className="tracked text-[11px]">
             {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => goTo(active - 1)}
-              disabled={active === 0}
-              aria-label="Projet précédent"
-              data-cursor="Précédent"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:bg-secondary disabled:opacity-30"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(active + 1)}
-              disabled={active >= projects.length - 1}
-              aria-label="Projet suivant"
-              data-cursor="Suivant"
-              className="btn-gradient flex h-11 w-11 items-center justify-center rounded-full disabled:opacity-40"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
           <span className="h-px flex-1 bg-border" />
         </div>
       </div>
