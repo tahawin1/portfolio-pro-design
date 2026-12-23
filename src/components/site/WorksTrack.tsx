@@ -71,7 +71,7 @@ export function WorksTrack({ projects }: { projects: Project[] }) {
     <section
       ref={sectionRef}
       className="relative"
-      style={{ height: `${Math.max(2, projects.length) * 55 + 60}vh` }}
+      style={{ height: `${Math.max(2, projects.length) * 42 + 55}vh` }}
       aria-label="Réalisations"
     >
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-24 sm:pt-20">

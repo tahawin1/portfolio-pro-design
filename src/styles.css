@@ -88,10 +88,16 @@
   --border: oklch(0.22 0.045 205 / 22%);
   --input: oklch(0.22 0.045 205 / 28%);
   --ring: oklch(0.3 0.05 205);
-  --gradient-ember: linear-gradient(100deg, oklch(0.26 0.05 215), oklch(0.4 0.08 195));
+  --gradient-ember: linear-gradient(100deg, oklch(0.42 0.16 33), oklch(0.52 0.17 42));
   --shadow-ember: 0 16px 40px -16px oklch(0.25 0.05 205 / 45%);
   --shadow-card: 0 24px 50px -30px oklch(0.25 0.05 205 / 55%);
   --glow: oklch(0.97 0.04 190);
+  /* Warm accent that pairs with the aqua: coral for calls to action, deep teal and cream for rhythm. */
+  --coral: oklch(0.73 0.15 40);
+  --coral-hover: oklch(0.78 0.145 42);
+  --coral-ink: oklch(0.5 0.16 36);
+  --cream: oklch(0.965 0.016 85);
+  --deep: oklch(0.2 0.045 207);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -188,10 +194,19 @@
 }
 
 @utility btn-gradient {
-  background: var(--color-primary);
-  color: var(--color-primary-foreground);
+  background: var(--coral);
+  color: oklch(0.2 0.045 207);
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  box-shadow: 0 14px 34px -14px oklch(0.6 0.17 38 / 70%);
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  &:hover {
+    background: var(--coral-hover);
+  }
 }
 
 @utility tracked {
@@ -400,7 +415,31 @@
   --secondary: oklch(0.97 0.02 190 / 14%);
   color: oklch(0.97 0.02 190);
 }
-.on-photo .btn-gradient {
-  background: oklch(0.97 0.02 190);
-  color: oklch(0.22 0.045 205);
+
+/* Warm cream band: lighter, calmer surface that makes the aqua sections breathe. */
+.surface-cream {
+  --background: oklch(0.965 0.016 85);
+  --foreground: oklch(0.22 0.045 205);
+  --card: oklch(0.995 0.006 85);
+  --card-foreground: oklch(0.22 0.045 205);
+  --secondary: oklch(0.93 0.02 85);
+  --muted: oklch(0.93 0.02 85);
+  --muted-foreground: oklch(0.38 0.04 205);
+  --border: oklch(0.22 0.045 205 / 14%);
+  --shadow-card: 0 24px 50px -30px oklch(0.25 0.05 205 / 35%);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Deep teal band: premium dark surface with light text. */
+.surface-deep {
+  --background: oklch(0.2 0.045 207);
+  --foreground: oklch(0.97 0.02 190);
+  --muted-foreground: oklch(0.86 0.03 190);
+  --card: oklch(1 0 0 / 6%);
+  --secondary: oklch(1 0 0 / 8%);
+  --border: oklch(0.97 0.02 190 / 16%);
+  --shadow-card: none;
+  background: var(--background);
+  color: var(--foreground);
 }

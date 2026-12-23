@@ -7,7 +7,7 @@ import { Logo } from "@/components/site/Logo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
+    <footer className="surface-deep border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link to="/" aria-label={BRAND.name}>

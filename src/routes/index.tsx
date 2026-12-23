@@ -10,6 +10,7 @@ import { SplitText } from "@/components/site/SplitText";
 import { PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/site/Reveal";
 import { WebShowcase } from "@/components/site/WebShowcase";
+import { WhyUs } from "@/components/site/WhyUs";
 import { WorksTrack } from "@/components/site/WorksTrack";
 import { pageHead } from "@/lib/seo";
 import { BRAND, PROCESS_STEPS, PROJECTS, SERVICES, STATS } from "@/lib/site-data";
@@ -17,7 +18,6 @@ import { BRAND, PROCESS_STEPS, PROJECTS, SERVICES, STATS } from "@/lib/site-data
 const TITLE = "MedStudio | Infographiste & création de sites web à Casablanca";
 const DESCRIPTION =
   "Mohamed Nassik (infographiste) et Najah Taha (développeur web) à Casablanca : identité visuelle, print, sites web sur mesure.";
-const BAND_IMAGE = "/projects/eclats/couverture-2024-verte.jpg";
 const HERO_IMAGE = "/og-medstudio.png";
 
 export const Route = createFileRoute("/")({
@@ -29,46 +29,6 @@ const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
 const BAND_WORDS = ["Identité visuelle", "Logo", "Print", "Packaging", "Site web", "E-commerce", "Branding"];
 
 /** Full-bleed photo whose image drifts slower than the page; fades into the page colour. */
-function ParallaxBand({ src, alt, children }: { src: string; alt: string; children: React.ReactNode }) {
-  const wrap = useRef<HTMLDivElement | null>(null);
-  const img = useRef<HTMLImageElement | null>(null);
-
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const w = wrap.current;
-      const i = img.current;
-      if (!w || !i) return;
-      const r = w.getBoundingClientRect();
-      const t = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-      i.style.transform = `translate3d(0,${t * -12}%,0) scale(1.2)`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <div ref={wrap} className="on-photo relative h-[85vh] min-h-[480px] overflow-hidden">
-      <img ref={img} src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[36%_50%] sm:object-[50%_50%] will-change-transform" />
-      <div aria-hidden className="absolute inset-0 bg-[oklch(0.3_0.06_205)] opacity-40" />
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{ background: "linear-gradient(to bottom, var(--background) 0%, transparent 20%, transparent 40%, oklch(0.2 0.045 205 / 0.85) 100%)" }}
-      />
-      <div className="absolute inset-x-0 bottom-0 px-6 pb-14 sm:px-12">{children}</div>
-    </div>
-  );
-}
-
 /** Services as big rows; on desktop a preview image floats after the pointer. */
 function ServiceList() {
   const [hover, setHover] = useState<number | null>(null);
@@ -240,6 +200,7 @@ function Index() {
       </Marquee>
 
       {/* Welcome */}
+      <div className="surface-cream">
       <section id="bienvenue" className="mx-auto grid max-w-6xl gap-10 px-6 py-24 sm:py-32 lg:grid-cols-2 lg:gap-20">
         <div>
           <Reveal>
@@ -255,7 +216,7 @@ function Index() {
           <dl className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
             {STATS.map((s) => (
               <div key={s.label}>
-                <dt className="font-display text-4xl">
+                <dt className="font-display text-4xl text-[color:var(--coral-ink)]">
                   <Counter value={s.value} />
                 </dt>
                 <dd className="tracked mt-2 text-[10px] leading-relaxed opacity-75">{s.label}</dd>
@@ -264,11 +225,10 @@ function Index() {
           </dl>
         </Reveal>
       </section>
+      </div>
 
-      {/* Atmosphere band */}
-      <ParallaxBand src={BAND_IMAGE} alt="Couverture du catalogue Éclats de Rêves, un projet MedStudio">
-        <SplitText text={"Une identité forte,\ndes supports qui prennent leur temps."} className="max-w-3xl text-2xl leading-snug sm:text-4xl" />
-      </ParallaxBand>
+      {/* Why MedStudio */}
+      <WhyUs />
 
       {/* Signatures: services */}
       <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
@@ -282,7 +242,9 @@ function Index() {
       <WorksTrack projects={PROJECTS.filter((p) => p.category !== "Site web")} />
 
       {/* Websites */}
-      <WebShowcase projects={PROJECTS.filter((p) => p.category === "Site web")} />
+      <div className="surface-cream">
+        <WebShowcase projects={PROJECTS.filter((p) => p.category === "Site web")} />
+      </div>
 
       {/* Client logos */}
       <section className="py-20 sm:py-28">
@@ -308,7 +270,7 @@ function Index() {
         <div className="mt-14 grid gap-px overflow-hidden rounded-[2rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((step, i) => (
             <Reveal key={step.title} delay={i * 100} className="group bg-background p-8 transition-colors duration-500 hover:bg-card">
-              <span className="font-display text-5xl opacity-40 transition-all duration-500 group-hover:-translate-y-1 group-hover:opacity-100">
+              <span className="font-display text-5xl text-[color:var(--coral-ink)] opacity-60 transition-all duration-500 group-hover:-translate-y-1 group-hover:opacity-100">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-6 text-lg">{step.title}</h3>
@@ -319,46 +281,46 @@ function Index() {
       </section>
 
       {/* Contact */}
-      <section className="mx-auto max-w-6xl px-6 pb-28 sm:pb-36">
-        <Reveal className="glass relative overflow-hidden rounded-[2.5rem] px-8 py-16 text-center sm:px-16 sm:py-24">
-          <span aria-hidden className="outline-text pointer-events-none absolute inset-x-0 -top-6 font-display text-[22vw] leading-none tracking-[0.05em] uppercase opacity-25 sm:text-[14rem]">
-            Hello
-          </span>
-          <div className="relative">
-            <p className="tracked text-[11px] opacity-75">Contact</p>
-            <SplitText text="Parlons de votre projet." className="mx-auto mt-4 max-w-2xl text-3xl leading-[1.25] sm:text-5xl" />
-            <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Un logo, une refonte, un site e-commerce ou une campagne print ? Décrivez votre besoin, nous revenons vers vous avec une proposition claire et un délai précis.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Magnetic>
-                <Link to="/contact" className="btn-gradient inline-block rounded-full px-8 py-3.5 text-xs font-medium">
-                  Demander un devis
-                </Link>
-              </Magnetic>
-              <Magnetic>
-                <a
-                  href={`https://wa.me/${BRAND.whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="tracked inline-flex items-center gap-2 rounded-full border border-border px-8 py-3.5 text-xs transition-colors hover:bg-secondary"
-                >
-                  <MessageCircle className="h-4 w-4" /> WhatsApp
-                </a>
-              </Magnetic>
-            </div>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-10">
-              <a href={tel(BRAND.phoneDesign)} className="inline-flex items-center gap-2">
-                <Phone className="h-4 w-4" />
-                <span className="tracked text-[10px] opacity-75">Mohamed · Infographiste</span>
-                <span className="font-medium">{BRAND.phoneDesign}</span>
+      <section className="surface-deep relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "radial-gradient(55% 70% at 50% 0%, oklch(0.73 0.15 40 / 0.25), transparent 70%), radial-gradient(40% 50% at 90% 100%, oklch(0.773 0.073 195.7 / 0.25), transparent 70%)" }}
+        />
+        <Reveal className="relative mx-auto max-w-4xl px-6 py-24 text-center sm:py-32">
+          <p className="tracked text-[11px] text-[color:var(--coral)]">Contact</p>
+          <SplitText text="Parlons de votre projet." className="mx-auto mt-4 max-w-2xl text-3xl leading-[1.25] sm:text-6xl" />
+          <p className="mx-auto mt-6 max-w-md leading-relaxed text-muted-foreground">
+            Un logo, une refonte, un site e-commerce ou une campagne print ? Décrivez votre besoin, nous revenons vers vous avec une proposition claire et un délai précis.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Magnetic>
+              <Link to="/contact" className="btn-gradient inline-block rounded-full px-9 py-4 text-xs">
+                Demander un devis gratuit
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={`https://wa.me/${BRAND.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                className="tracked inline-flex items-center gap-2 rounded-full border border-border px-9 py-4 text-xs transition-colors hover:bg-secondary"
+              >
+                <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
-              <a href={tel(BRAND.phoneDev)} className="inline-flex items-center gap-2">
-                <Phone className="h-4 w-4" />
-                <span className="tracked text-[10px] opacity-75">Najah · Développeur</span>
-                <span className="font-medium">{BRAND.phoneDev}</span>
-              </a>
-            </div>
+            </Magnetic>
+          </div>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-10">
+            <a href={tel(BRAND.phoneDesign)} className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+              <Phone className="h-4 w-4" />
+              <span className="tracked text-[10px] opacity-75">Mohamed · Infographiste</span>
+              <span className="font-medium whitespace-nowrap">{BRAND.phoneDesign}</span>
+            </a>
+            <a href={tel(BRAND.phoneDev)} className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+              <Phone className="h-4 w-4" />
+              <span className="tracked text-[10px] opacity-75">Najah · Développeur</span>
+              <span className="font-medium whitespace-nowrap">{BRAND.phoneDev}</span>
+            </a>
           </div>
         </Reveal>
       </section>
