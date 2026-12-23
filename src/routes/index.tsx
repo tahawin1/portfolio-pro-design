@@ -145,27 +145,18 @@ function Index() {
   return (
     <PageShell flush>
       {/* Intro / hero */}
-      <section className="on-photo relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-36 pb-24 text-center">
+      <section className="on-photo relative flex min-h-[100svh] flex-col items-center justify-end overflow-hidden px-6 pt-36 pb-16 text-center sm:pb-14">
         <HeroVideo />
         <div className="relative w-full">
-          <h1 className="fade-up text-4xl tracking-[0.22em] sm:text-7xl sm:tracking-[0.3em]" style={{ "--d": "0.3s" } as React.CSSProperties}>
-            {BRAND.name}
-            <span className="sr-only"> — infographiste et développeur web à {BRAND.city}</span>
+          <h1 className="sr-only">
+            {BRAND.name} — infographiste et développeur web à {BRAND.city}
           </h1>
-          <p className="fade-up tracked mt-5 text-[11px] opacity-90 sm:text-xs" style={{ "--d": "0.7s" } as React.CSSProperties}>
-            Infographiste &amp; développeur · {BRAND.city}
-          </p>
-          <div className="fade-up mt-10 flex flex-col items-center gap-6" style={{ "--d": "1.1s" } as React.CSSProperties}>
+          <div className="fade-up flex flex-col items-center" style={{ "--d": "2.2s" } as React.CSSProperties}>
             <Magnetic>
               <Link to="/contact" className="btn-gradient inline-block rounded-full px-8 py-3.5 text-xs font-medium">
                 Démarrer un projet
               </Link>
             </Magnetic>
-            <a href="#bienvenue" aria-label="Défiler vers le contenu">
-              <svg viewBox="0 0 24 48" className="bob h-12 w-6" fill="none" stroke="currentColor" strokeWidth="1.2">
-                <path d="M12 2v42M4 36l8 9 8-9" />
-              </svg>
-            </a>
           </div>
         </div>
 

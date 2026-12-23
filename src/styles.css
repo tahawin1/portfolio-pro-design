@@ -443,3 +443,108 @@
   background: var(--background);
   color: var(--foreground);
 }
+
+/* ---------- Écran d'entrée (logo) ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: oklch(0.2 0.045 207);
+  color: oklch(0.965 0.016 190);
+  animation: splash-out 0.9s cubic-bezier(0.76, 0, 0.24, 1) 2.7s forwards;
+}
+.splash-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(10px);
+  opacity: 0;
+  animation: splash-glow 1.8s ease 0.2s forwards;
+}
+.splash-glow-a {
+  width: 60vmax;
+  height: 60vmax;
+  left: -15vmax;
+  top: -25vmax;
+  background: radial-gradient(circle, oklch(0.73 0.15 40 / 0.32), transparent 65%);
+}
+.splash-glow-b {
+  width: 70vmax;
+  height: 70vmax;
+  right: -20vmax;
+  bottom: -35vmax;
+  background: radial-gradient(circle, oklch(0.7 0.1 195 / 0.34), transparent 65%);
+}
+.splash-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+.splash-logo {
+  width: min(78vw, 640px);
+  height: auto;
+  filter: drop-shadow(0 12px 34px rgb(0 0 0 / 0.4));
+  -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 60%);
+  mask-image: linear-gradient(to right, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: splash-wipe 1.7s cubic-bezier(0.45, 0, 0.2, 1) 0.4s forwards;
+}
+.splash-line {
+  display: block;
+  height: 3px;
+  width: 0;
+  margin-top: 1.6rem;
+  background: var(--coral);
+  border-radius: 9999px;
+  animation: splash-line 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.8s forwards;
+}
+.splash-tag {
+  margin-top: 1.1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  animation: splash-tag 0.7s ease 2.1s forwards;
+}
+@keyframes splash-wipe {
+  to {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+@keyframes splash-line {
+  to {
+    width: min(60vw, 340px);
+  }
+}
+@keyframes splash-tag {
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes splash-glow {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes splash-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
