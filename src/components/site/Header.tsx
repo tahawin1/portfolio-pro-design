@@ -31,7 +31,7 @@ export function Header() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex flex-col items-center px-4 pt-4">
-        <div className="glass pointer-events-auto flex items-center gap-5 rounded-full py-2.5 pr-3 pl-6 sm:gap-8 sm:pl-7">
+        <div className="pointer-events-auto flex items-center gap-5 rounded-full border border-[oklch(0.22_0.045_205/0.15)] bg-[oklch(0.975_0.018_190/0.94)] py-3 pr-3 pl-6 text-[oklch(0.22_0.045_205)] shadow-[0_14px_40px_-16px_oklch(0.15_0.04_205/0.55)] backdrop-blur-md sm:gap-8 sm:pl-7">
           <Link to="/" aria-label={BRAND.name}>
             <Logo />
           </Link>
@@ -43,7 +43,7 @@ export function Header() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`tracked text-[11px] transition-opacity hover:opacity-100 ${active ? "opacity-100" : "opacity-75"}`}
+                  className={`tracked border-b-2 pb-0.5 text-[12.5px] font-medium transition-colors hover:border-[var(--coral)] ${active ? "border-[var(--coral)]" : "border-transparent"}`}
                 >
                   {link.label}
                 </Link>
@@ -53,29 +53,29 @@ export function Header() {
           <span aria-hidden className="hidden h-4 w-px bg-border md:block" />
           <Link
             to="/contact"
-            className="btn-gradient hidden rounded-full px-4 py-2 text-[11px] font-medium md:block"
+            className="btn-gradient hidden rounded-full px-5 py-2.5 text-xs md:block"
           >
             Devis
           </Link>
           <button
             aria-label="Ouvrir le menu"
             onClick={() => setOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[oklch(0.22_0.045_205/0.25)] md:hidden"
           >
-            <Menu className="h-4 w-4" />
+            <Menu className="h-5 w-5" />
           </button>
         </div>
 
         <div
-          className={`pointer-events-auto mt-3 hidden flex-wrap items-center justify-center gap-x-6 gap-y-1 text-[11px] tracking-[0.18em] uppercase transition-all duration-500 md:flex ${scrolled ? "-translate-y-2 opacity-0" : "opacity-85"}`}
+          className={`pointer-events-auto mt-3 hidden flex-wrap items-center justify-center gap-x-5 gap-y-1 rounded-full bg-[oklch(0.2_0.045_207/0.82)] px-6 py-2 text-[12.5px] tracking-[0.14em] text-[oklch(0.97_0.02_190)] uppercase shadow-[0_10px_30px_-14px_oklch(0.1_0.03_205/0.6)] backdrop-blur-md transition-all duration-500 md:flex ${scrolled ? "-translate-y-2 opacity-0" : "opacity-100"}`}
           aria-hidden={scrolled}
         >
           <a href={tel(BRAND.phoneDesign)} className="hover:opacity-100" tabIndex={scrolled ? -1 : 0}>
-            Mohamed, infographiste · <span className="font-medium">{BRAND.phoneDesign}</span>
+            Mohamed, infographiste · <span className="font-bold text-[color:var(--coral)]">{BRAND.phoneDesign}</span>
           </a>
           <span aria-hidden>/</span>
           <a href={tel(BRAND.phoneDev)} className="hover:opacity-100" tabIndex={scrolled ? -1 : 0}>
-            Najah, développeur · <span className="font-medium">{BRAND.phoneDev}</span>
+            Najah, développeur · <span className="font-bold text-[color:var(--coral)]">{BRAND.phoneDev}</span>
           </a>
         </div>
       </header>
