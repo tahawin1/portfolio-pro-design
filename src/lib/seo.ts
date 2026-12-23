@@ -1,3 +1,4 @@
+import { CITY_PAGES } from "@/lib/city-pages";
 import { BRAND, FAQ, PROJECTS, SERVICES } from "@/lib/site-data";
 
 /**
@@ -104,10 +105,11 @@ export function sitemapEntries() {
     { path: "/a-propos", priority: "0.7", images: [] as string[] },
     { path: "/contact", priority: "0.8", images: [] as string[] },
   ];
+  const cityPages = CITY_PAGES.map((c) => ({ path: `/services/${c.slug}`, priority: "0.9", images: [] as string[] }));
   const projects = PROJECTS.map((p) => ({
     path: `/portfolio/${p.slug}`,
     priority: "0.6",
     images: [p.cover, ...(p.gallery ?? [])].slice(0, 8),
   }));
-  return [...pages, ...projects];
+  return [...pages, ...cityPages, ...projects];
 }

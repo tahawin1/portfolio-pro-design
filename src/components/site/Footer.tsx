@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, MessageCircle, MapPin } from "lucide-react";
 
-import { BRAND, NAV_LINKS, SERVICES } from "@/lib/site-data";
+import { CITY_PAGES } from "@/lib/city-pages";
+import { BRAND, NAV_LINKS } from "@/lib/site-data";
 import { Logo } from "@/components/site/Logo";
 
 export function Footer() {
@@ -34,10 +35,10 @@ export function Footer() {
         <div>
           <h3 className="tracked text-xs">Services</h3>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            {SERVICES.map((s) => (
-              <li key={s.slug}>
-                <Link to="/services" className="transition-colors hover:text-foreground">
-                  {s.title}
+            {CITY_PAGES.map((c) => (
+              <li key={c.slug}>
+                <Link to="/services/$slug" params={{ slug: c.slug }} className="transition-colors hover:text-foreground">
+                  {c.label}
                 </Link>
               </li>
             ))}

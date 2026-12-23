@@ -8,13 +8,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { CITY_PAGES } from "@/lib/city-pages";
 import { breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import { BRAND, FAQ, PROJECTS, SERVICES } from "@/lib/site-data";
 
 const DESCRIPTION =
   "Identité visuelle, design web & développement, print & packaging : les services de MedStudio à Casablanca.";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   head: () => {
     const title = `Services — Identité visuelle, web & print | ${BRAND.name}`;
     return pageHead({
@@ -126,6 +127,25 @@ function ServicesPage() {
           );
         })}
       </div>
+
+      {/* Local pages */}
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 className="text-3xl font-bold sm:text-4xl">Nos services à {BRAND.city}</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {CITY_PAGES.map((c) => (
+            <Link
+              key={c.slug}
+              to="/services/$slug"
+              params={{ slug: c.slug }}
+              className="surface-card rounded-lg p-6 transition-transform hover:-translate-y-1"
+            >
+              <p className="text-xs uppercase tracking-[0.2em] text-primary">{c.kicker}</p>
+              <p className="mt-2 text-lg font-bold">{c.label}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{c.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="border-t border-border bg-secondary/60">
