@@ -21,13 +21,15 @@ export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
   );
 }
 
-export function Logo({ className = "" }: { className?: string }) {
+/** Logo officiel MedStudio (plume + pinceau). tone="dark" : version bleu marine, pour fonds clairs ; "light" : version claire, pour fonds sombres. */
+export function Logo({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark />
-      <span className="font-display text-[15px] tracking-[0.26em] whitespace-nowrap uppercase">
-        MedStudio
-      </span>
-    </span>
+    <img
+      src={tone === "light" ? "/logo-medstudio-light.png" : "/logo-medstudio-navy.png"}
+      alt="MedStudio – Graphic design"
+      width={900}
+      height={255}
+      className={`block h-11 w-auto sm:h-12 ${className}`}
+    />
   );
 }

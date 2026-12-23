@@ -11,7 +11,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link to="/" aria-label={BRAND.name}>
-            <Logo />
+            <Logo tone="light" className="h-14 sm:h-14" />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
             {BRAND.designer}, infographiste, et {BRAND.developer}, développeur web, à {BRAND.city}.
