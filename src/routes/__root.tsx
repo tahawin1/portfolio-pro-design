@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { businessJsonLd } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -91,7 +92,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Identité visuelle, print et sites web sur mesure, par un duo infographiste et développeur basé à Casablanca.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "fr_MA" },
+      { property: "og:site_name", content: "MedStudio" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#7BC4C4" },
+      { name: "geo.region", content: "MA-06" },
+      { name: "geo.placename", content: "Casablanca" },
     ],
     links: [
       {
@@ -105,8 +111,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/logo-medstudio.png" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd()) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -116,7 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>

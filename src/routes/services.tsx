@@ -8,6 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { breadcrumbJsonLd, faqJsonLd, pageHead } from "@/lib/seo";
 import { BRAND, FAQ, PROJECTS, SERVICES } from "@/lib/site-data";
 
 const DESCRIPTION =
@@ -16,14 +17,12 @@ const DESCRIPTION =
 export const Route = createFileRoute("/services")({
   head: () => {
     const title = `Services — Identité visuelle, web & print | ${BRAND.name}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: DESCRIPTION },
-        { property: "og:title", content: title },
-        { property: "og:description", content: DESCRIPTION },
-      ],
-    };
+    return pageHead({
+      title,
+      description: DESCRIPTION,
+      path: "/services",
+      jsonLd: [faqJsonLd(), breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Services", path: "/services" }])],
+    });
   },
   component: ServicesPage,
 });

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { PageShell } from "@/components/site/PageShell";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { BRAND, PROJECTS } from "@/lib/site-data";
 
 const DESCRIPTION =
@@ -10,14 +11,12 @@ const DESCRIPTION =
 export const Route = createFileRoute("/portfolio/")({
   head: () => {
     const title = `Portfolio — Identité, print & sites web | ${BRAND.name}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: DESCRIPTION },
-        { property: "og:title", content: title },
-        { property: "og:description", content: DESCRIPTION },
-      ],
-    };
+    return pageHead({
+      title,
+      description: DESCRIPTION,
+      path: "/portfolio",
+      jsonLd: [breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Portfolio", path: "/portfolio" }])],
+    });
   },
   component: PortfolioPage,
 });

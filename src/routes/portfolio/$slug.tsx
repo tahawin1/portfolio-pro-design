@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { CaseStudy } from "@/components/site/CaseStudy";
 import { PageShell } from "@/components/site/PageShell";
+import { abs, breadcrumbJsonLd, pageHead, SITE_URL } from "@/lib/seo";
 import { BRAND, PROJECTS } from "@/lib/site-data";
 
 export const Route = createFileRoute("/portfolio/$slug")({
@@ -14,15 +15,31 @@ export const Route = createFileRoute("/portfolio/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const title = `${loaderData.name} — Projet ${loaderData.category} | ${BRAND.name}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: loaderData.text },
-        { property: "og:title", content: title },
-        { property: "og:description", content: loaderData.text },
-        { property: "og:image", content: loaderData.cover },
+    const path = `/portfolio/${loaderData.slug}`;
+    return pageHead({
+      title,
+      description: loaderData.text,
+      path,
+      image: loaderData.cover,
+      type: "article",
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: "Portfolio", path: "/portfolio" },
+          { name: loaderData.name, path },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: loaderData.name,
+          description: loaderData.description || loaderData.text,
+          image: abs(loaderData.cover),
+          genre: loaderData.category,
+          creator: { "@id": `${SITE_URL}/#business` },
+          url: abs(path),
+        },
       ],
-    };
+    });
   },
   component: ProjectDetail,
 });

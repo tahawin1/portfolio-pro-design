@@ -1,23 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageShell } from "@/components/site/PageShell";
+import { abs, pageHead, SITE_URL } from "@/lib/seo";
 import { BRAND, PROJECTS, STATS, VALUES } from "@/lib/site-data";
 
 const DESCRIPTION =
-  "MedStudio réunit Mohamed Nassik, infographiste, et Najah Taha, développeur web et ingénieur en cybersécurité, à Casablanca : de l'identité visuelle au site web sécurisé.";
+  "MedStudio : Mohamed Nassik, infographiste, et Najah Taha, développeur web et ingénieur en cybersécurité, à Casablanca. Du logo au site sécurisé.";
 const PORTRAIT_IMAGE = "/projects/eclats/couverture-2024-verte.jpg";
 
 export const Route = createFileRoute("/a-propos")({
   head: () => {
     const title = `À propos — ${BRAND.owner} | ${BRAND.name}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: DESCRIPTION },
-        { property: "og:title", content: title },
-        { property: "og:description", content: DESCRIPTION },
-      ],
-    };
+    return pageHead({
+      title,
+      description: DESCRIPTION,
+      path: "/a-propos",
+      jsonLd: [{ "@context": "https://schema.org", "@type": "AboutPage", name: title, url: abs("/a-propos"), about: { "@id": `${SITE_URL}/#business` } }],
+    });
   },
   component: AboutPage,
 });

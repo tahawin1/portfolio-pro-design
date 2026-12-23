@@ -11,27 +11,17 @@ import { PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/site/Reveal";
 import { WebShowcase } from "@/components/site/WebShowcase";
 import { WorksTrack } from "@/components/site/WorksTrack";
+import { pageHead } from "@/lib/seo";
 import { BRAND, PROCESS_STEPS, PROJECTS, SERVICES, STATS } from "@/lib/site-data";
 
-const TITLE = "Infographiste & Développeur web à Casablanca | MedStudio";
+const TITLE = "MedStudio | Infographiste & création de sites web à Casablanca";
 const DESCRIPTION =
   "Mohamed Nassik (infographiste) et Najah Taha (développeur web) à Casablanca : identité visuelle, print, sites web sur mesure.";
 const BAND_IMAGE = "/projects/eclats/couverture-2024-verte.jpg";
-const HERO_IMAGE = "/projects/eclats/couverture-2024-verte.jpg";
+const HERO_IMAGE = "/og-medstudio.png";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: HERO_IMAGE },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: HERO_IMAGE },
-    ],
-  }),
+  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/", image: HERO_IMAGE }),
   component: Index,
 });
 
@@ -200,6 +190,7 @@ function Index() {
         <div className="relative w-full">
           <h1 className="fade-up text-4xl tracking-[0.22em] sm:text-7xl sm:tracking-[0.3em]" style={{ "--d": "0.3s" } as React.CSSProperties}>
             {BRAND.name}
+            <span className="sr-only"> — infographiste et développeur web à {BRAND.city}</span>
           </h1>
           <p className="fade-up tracked mt-5 text-[11px] opacity-90 sm:text-xs" style={{ "--d": "0.7s" } as React.CSSProperties}>
             Infographiste &amp; développeur · {BRAND.city}

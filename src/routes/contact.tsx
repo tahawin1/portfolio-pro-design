@@ -6,20 +6,19 @@ import { PageShell } from "@/components/site/PageShell";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { abs, pageHead, SITE_URL } from "@/lib/seo";
 import { BRAND } from "@/lib/site-data";
 
 export const Route = createFileRoute("/contact")({
   head: () => {
     const title = `Contact — Demander un devis | ${BRAND.name}`;
     const description = `Contactez ${BRAND.owner} pour votre projet d'identité visuelle, de print ou de site web à ${BRAND.city}.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-      ],
-    };
+    return pageHead({
+      title,
+      description,
+      path: "/contact",
+      jsonLd: [{ "@context": "https://schema.org", "@type": "ContactPage", name: title, url: abs("/contact"), about: { "@id": `${SITE_URL}/#business` } }],
+    });
   },
   component: ContactPage,
 });
