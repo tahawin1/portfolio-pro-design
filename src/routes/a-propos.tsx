@@ -140,7 +140,7 @@ function AboutPage() {
       </section>
 
       {/* Stats */}
-      <section className="border-b border-border bg-secondary/40">
+      <section className="fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)] bg-secondary/40">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-14 sm:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label} className="text-center">
@@ -168,7 +168,7 @@ function AboutPage() {
       </section>
 
       {/* Values + skills */}
-      <section className="border-y border-border bg-secondary/60">
+      <section className="fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)] bg-secondary/60">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Ce qui guide notre travail</h2>

@@ -11,7 +11,7 @@ const ICONS = [Users, Zap, Gem, HeartHandshake];
 /** "Why MedStudio": the four promises, on a deep teal band. */
 export function WhyUs() {
   return (
-    <section className="surface-deep relative overflow-hidden">
+    <section className="surface-deep fade-edges relative overflow-hidden [--edge-top:var(--pale-bg)] [--edge-bottom:var(--page-bg)]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"

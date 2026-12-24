@@ -7,12 +7,14 @@ import { altPath, langOf, NAV_EN } from "@/lib/i18n";
 import { BRAND, NAV_LINKS } from "@/lib/site-data";
 import { Logo } from "@/components/site/Logo";
 
-export function Footer() {
+export function Footer({ fade = true }: { fade?: boolean }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const en = langOf(pathname) === "en";
   const nav = en ? [...NAV_EN, { label: "Français", to: altPath(pathname) }] : [...NAV_LINKS, { label: "Guides", to: "/guides" }, { label: "English", to: altPath(pathname) }];
   return (
-    <footer className="surface-deep border-t border-border">
+    <>
+    {fade && <div aria-hidden className="h-24 bg-gradient-to-b from-transparent to-[var(--deep)]" />}
+    <footer className="surface-deep">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link to={en ? "/en" : "/"} aria-label={BRAND.name}>
@@ -94,5 +96,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

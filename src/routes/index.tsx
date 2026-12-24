@@ -172,8 +172,8 @@ function Index() {
       </Marquee>
 
       {/* Welcome */}
-      <div className="surface-cream">
-      <section id="bienvenue" className="mx-auto grid max-w-6xl gap-10 px-6 py-24 sm:py-32 lg:grid-cols-2 lg:gap-20">
+      <div className="surface-cream fade-edges [--edge-top:var(--page-bg)]">
+      <section id="bienvenue" className="mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
         <div>
           <Reveal>
             <p className="tracked text-[11px] opacity-75">Bienvenue</p>
@@ -203,7 +203,7 @@ function Index() {
       <WhyUs />
 
       {/* Signatures: services */}
-      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
         <Reveal>
           <p className="tracked text-[11px] opacity-75">Signatures</p>
         </Reveal>
@@ -214,7 +214,7 @@ function Index() {
       <WorksTrack projects={PROJECTS.filter((p) => p.category !== "Site web")} />
 
       {/* Websites */}
-      <div className="surface-cream">
+      <div className="surface-cream fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)]">
         <WebShowcase projects={PROJECTS.filter((p) => p.category === "Site web")} />
       </div>
 
@@ -253,7 +253,7 @@ function Index() {
       </section>
 
       {/* Contact */}
-      <section className="surface-deep relative overflow-hidden">
+      <section className="surface-deep fade-edges [--edge-top:var(--page-bg)] relative overflow-hidden">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"

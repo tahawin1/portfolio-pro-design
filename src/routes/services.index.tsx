@@ -148,7 +148,7 @@ function ServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-border bg-secondary/60">
+      <section className="fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)] bg-secondary/60">
         <div className="mx-auto max-w-3xl px-5 py-20">
           <h2 className="text-3xl font-bold sm:text-4xl">Questions fréquentes</h2>
           <Accordion type="single" collapsible className="mt-8">

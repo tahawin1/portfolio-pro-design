@@ -16,7 +16,7 @@ export function PageShell({ children, flush = false }: { children: ReactNode; fl
       <main id="top" key={pathname} className={`page-in ${flush ? "" : "pt-32"}`}>
         {children}
       </main>
-      <Footer />
+      <Footer fade={!flush} />
       <WhatsAppFloat />
       <ScrollProgress />
       <Cursor />

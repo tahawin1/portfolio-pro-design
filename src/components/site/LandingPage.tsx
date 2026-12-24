@@ -98,7 +98,7 @@ export function LandingPageView({ page, lang, pages }: { page: CityPage; lang: L
         </div>
       </section>
 
-      <section className="border-y border-border bg-secondary/40">
+      <section className="fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)] bg-secondary/40">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <h2 className="text-3xl font-bold sm:text-4xl">{t.how}</h2>
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -131,7 +131,7 @@ export function LandingPageView({ page, lang, pages }: { page: CityPage; lang: L
         </div>
       </section>
 
-      <section className="border-t border-border bg-secondary/60">
+      <section className="fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)] bg-secondary/60">
         <div className="mx-auto max-w-3xl px-5 py-16 md:py-20">
           <h2 className="text-3xl font-bold sm:text-4xl">{t.faq}</h2>
           <Accordion type="single" collapsible className="mt-8">

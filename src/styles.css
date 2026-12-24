@@ -98,6 +98,8 @@
   --coral-ink: oklch(0.5 0.16 36);
   --cream: oklch(0.965 0.016 85);
   --deep: oklch(0.2 0.045 207);
+  --page-bg: oklch(0.773 0.073 195.7);
+  --pale-bg: oklch(0.94 0.032 195.7);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -416,14 +418,14 @@
   color: oklch(0.97 0.02 190);
 }
 
-/* Warm cream band: lighter, calmer surface that makes the aqua sections breathe. */
+/* Pale aqua band: a lighter tint of the page colour, so it blends with the aqua sections. */
 .surface-cream {
-  --background: oklch(0.965 0.016 85);
+  --background: oklch(0.94 0.032 195.7);
   --foreground: oklch(0.22 0.045 205);
-  --card: oklch(0.995 0.006 85);
+  --card: oklch(0.985 0.012 195.7);
   --card-foreground: oklch(0.22 0.045 205);
-  --secondary: oklch(0.93 0.02 85);
-  --muted: oklch(0.93 0.02 85);
+  --secondary: oklch(0.9 0.04 195.7);
+  --muted: oklch(0.9 0.04 195.7);
   --muted-foreground: oklch(0.38 0.04 205);
   --border: oklch(0.22 0.045 205 / 14%);
   --shadow-card: 0 24px 50px -30px oklch(0.25 0.05 205 / 35%);
@@ -546,5 +548,36 @@
 @media (prefers-reduced-motion: reduce) {
   .splash {
     display: none;
+  }
+}
+
+
+/* ---------- Fondus entre les bandes de couleur ---------- */
+/* Les teintes voisines se rejoignent en douceur : --edge-top / --edge-bottom = couleur de la section voisine. */
+.fade-edges {
+  position: relative;
+  isolation: isolate;
+}
+.fade-edges::before,
+.fade-edges::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--fade, 140px);
+  z-index: -1;
+  pointer-events: none;
+}
+.fade-edges::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--edge-top, transparent), transparent);
+}
+.fade-edges::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--edge-bottom, transparent), transparent);
+}
+@media (max-width: 640px) {
+  .fade-edges {
+    --fade: 100px;
   }
 }

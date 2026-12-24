@@ -87,7 +87,7 @@ function EnHome() {
       </section>
 
       {/* Why us */}
-      <section className="surface-deep">
+      <section className="surface-deep fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)]">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Why MedStudio: one studio, two experts, one project</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -124,7 +124,7 @@ function EnHome() {
       </section>
 
       {/* Landing pages */}
-      <section className="border-y border-border bg-secondary/40">
+      <section className="fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)] bg-secondary/40">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <h2 className="text-3xl font-bold sm:text-4xl">Our services in Casablanca</h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -155,7 +155,7 @@ function EnHome() {
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-border bg-secondary/60">
+      <section className="fade-edges [--edge-top:var(--page-bg)] [--edge-bottom:var(--page-bg)] bg-secondary/60">
         <div className="mx-auto max-w-3xl px-5 py-20">
           <h2 className="text-3xl font-bold sm:text-4xl">Frequently asked questions</h2>
           <Accordion type="single" collapsible className="mt-8">
@@ -170,7 +170,7 @@ function EnHome() {
       </section>
 
       {/* Contact */}
-      <section className="surface-deep">
+      <section className="surface-deep fade-edges [--edge-top:var(--page-bg)]">
         <div className="mx-auto max-w-3xl px-5 py-20 text-center">
           <h2 className="text-3xl font-bold sm:text-5xl">Let's talk about your project</h2>
           <p className="mx-auto mt-5 max-w-xl text-muted-foreground">A logo, a redesign, an online store or a print campaign? Describe what you need and we will come back with a clear proposal and a precise timeline.</p>
