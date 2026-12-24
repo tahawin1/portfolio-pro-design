@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 
 import { Counter } from "@/components/site/Counter";
 import { Magnetic } from "@/components/site/Magnetic";
 import { Marquee } from "@/components/site/Marquee";
 import { SplitText } from "@/components/site/SplitText";
 
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/site/Reveal";
 import { WebShowcase } from "@/components/site/WebShowcase";
@@ -145,18 +146,24 @@ function Index() {
   return (
     <PageShell flush>
       {/* Intro / hero */}
-      <section className="on-photo relative flex min-h-[100svh] flex-col items-center justify-end overflow-hidden px-6 pt-36 pb-16 text-center sm:pb-14">
+      <section className="on-photo relative flex min-h-[100svh] flex-col items-center justify-end overflow-hidden px-6 pt-36 pb-28 text-center sm:pb-14">
         <HeroVideo />
         <div className="relative w-full">
           <h1 className="sr-only">
             {BRAND.name} — infographiste et développeur web à {BRAND.city}
           </h1>
-          <div className="fade-up flex flex-col items-center" style={{ "--d": "2.2s" } as React.CSSProperties}>
+          <div className="fade-up flex items-center justify-center gap-2 sm:gap-3" style={{ "--d": "2.2s" } as React.CSSProperties}>
             <Magnetic>
-              <Link to="/contact" className="btn-gradient inline-block rounded-full px-8 py-3.5 text-xs font-medium">
+              <Link to="/contact" className="btn-gradient inline-block rounded-full px-4 py-3.5 text-[10px] font-medium whitespace-nowrap max-sm:tracking-[0.1em] sm:px-8 sm:text-xs">
                 Démarrer un projet
               </Link>
             </Magnetic>
+            <Link
+              to="/portfolio"
+              className="tracked inline-block rounded-full border border-[oklch(0.97_0.02_190/0.6)] bg-[oklch(0.2_0.045_207/0.35)] px-4 py-3.5 text-[10px] font-medium whitespace-nowrap backdrop-blur-sm max-sm:tracking-[0.1em] transition-colors hover:bg-[oklch(0.97_0.02_190/0.18)] sm:px-8 sm:text-xs"
+            >
+              Voir le portfolio
+            </Link>
           </div>
         </div>
       </section>
@@ -278,7 +285,7 @@ function Index() {
                 rel="noreferrer"
                 className="tracked inline-flex items-center gap-2 rounded-full border border-border px-9 py-4 text-xs transition-colors hover:bg-secondary"
               >
-                <MessageCircle className="h-4 w-4" /> WhatsApp
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp
               </a>
             </Magnetic>
           </div>

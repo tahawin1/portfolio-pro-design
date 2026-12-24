@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
+import { Phone, MapPin } from "lucide-react";
 
 import { CITY_PAGES } from "@/lib/city-pages";
 import { CITY_PAGES_EN } from "@/lib/city-pages-en";
@@ -75,7 +76,7 @@ export function Footer({ fade = true }: { fade?: boolean }) {
               <Phone className="h-4 w-4 shrink-0" /> {BRAND.phoneDev}
             </li>
             <li className="flex items-center gap-2">
-              <MessageCircle className="h-4 w-4 shrink-0" />
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
               <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer" className="hover:text-foreground">
                 WhatsApp
               </a>

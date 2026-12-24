@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { PageShell } from "@/components/site/PageShell";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -90,7 +91,7 @@ function EnContactPage() {
               rel="noreferrer"
               className="btn-gradient flex items-center gap-4 rounded-lg px-5 py-4 shadow-[var(--shadow-ember)] transition-transform hover:-translate-y-0.5"
             >
-              <MessageCircle className="h-5 w-5 shrink-0" />
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
               <div>
                 <p className="text-xs opacity-90">Fast reply</p>
                 <p className="font-semibold">Message us on WhatsApp</p>
@@ -160,7 +161,7 @@ function EnContactPage() {
               type="submit"
               className="btn-gradient flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-[var(--shadow-ember)] transition-transform hover:-translate-y-0.5"
             >
-              <MessageCircle className="h-4 w-4" /> Send via WhatsApp
+              <WhatsAppIcon className="h-4 w-4" /> Send via WhatsApp
             </button>
             <p className="text-center text-xs text-muted-foreground">
               Clicking opens WhatsApp with your message pre-filled: you stay in control

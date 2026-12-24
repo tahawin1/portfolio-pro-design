@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, HeartHandshake, MessageCircle, Phone, Users, Zap, Gem } from "lucide-react";
+import { Check, HeartHandshake, Phone, Users, Zap, Gem } from "lucide-react";
 
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { PageShell } from "@/components/site/PageShell";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CITY_PAGES_EN } from "@/lib/city-pages-en";
@@ -55,7 +56,7 @@ function EnHome() {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link to="/en/contact" className="btn-gradient rounded-full px-8 py-3.5 text-xs font-medium">Get a free quote</Link>
             <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-xs font-medium tracking-[0.16em] uppercase">
-              <MessageCircle className="h-4 w-4" /> WhatsApp
+              <WhatsAppIcon className="h-4 w-4" /> WhatsApp
             </a>
           </div>
           <p className="mt-6 text-xs tracking-[0.18em] text-muted-foreground uppercase">We work in French and English</p>
@@ -176,7 +177,7 @@ function EnHome() {
           <p className="mx-auto mt-5 max-w-xl text-muted-foreground">A logo, a redesign, an online store or a print campaign? Describe what you need and we will come back with a clear proposal and a precise timeline.</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link to="/en/contact" className="btn-gradient rounded-full px-8 py-3.5 text-xs font-medium">Get a free quote</Link>
-            <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-xs font-medium tracking-[0.16em] uppercase"><MessageCircle className="h-4 w-4" /> WhatsApp</a>
+            <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-xs font-medium tracking-[0.16em] uppercase"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
             <a href={tel(BRAND.phoneDesign)} className="inline-flex items-center gap-2"><Phone className="h-4 w-4" /> <span className="whitespace-nowrap font-medium">{BRAND.phoneDesign}</span> <span className="text-muted-foreground">· Mohamed, designer</span></a>
