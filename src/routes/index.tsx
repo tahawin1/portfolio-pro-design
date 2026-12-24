@@ -159,25 +159,6 @@ function Index() {
             </Magnetic>
           </div>
         </div>
-
-        {/* rotating availability badge */}
-        <Link
-          to="/contact"
-          aria-label="Disponible pour de nouveaux projets : contactez-nous"
-          data-cursor="Écrire"
-          className="fade-up absolute right-6 bottom-10 hidden h-32 w-32 items-center justify-center sm:flex lg:right-28"
-          style={{ "--d": "1.4s" } as React.CSSProperties}
-        >
-          <svg viewBox="0 0 120 120" className="spin-slow absolute inset-0 h-full w-full" aria-hidden>
-            <defs>
-              <path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0" />
-            </defs>
-            <text fontSize="9.5" letterSpacing="3.4" fill="currentColor" style={{ textTransform: "uppercase" }}>
-              <textPath href="#circ">Disponible · nouveaux projets · Casablanca ·</textPath>
-            </text>
-          </svg>
-          <span className="font-display text-2xl">⟶</span>
-        </Link>
       </section>
 
       {/* Giant outlined ticker */}
